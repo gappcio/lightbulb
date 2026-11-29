@@ -6,6 +6,11 @@ class_name Player
 @export var max_health: float = 100.0
 
 
+@export var roll_torque: float = 65.0
+@export var balance_strength: float = 12.0
+@export var balance_damping: float = 3.0
+@export var max_roll_speed: float = 8.0
+
 
 var key_left
 var key_right
@@ -95,30 +100,39 @@ func _physics_process(delta: float) -> void:
 	key_jump = Input.is_action_just_pressed("jump")
 	
 	var input := Vector3.ZERO
+	
 	input.x = Input.get_axis("left", "right")
 	input.z = Input.get_axis("forward", "backward")
-	input = input.rotated(Vector3.UP, phantom_camera_3d.get_third_person_rotation().y)
+	
 	input = input.normalized()
 	
-	#if condition == BULB_CONDITION.broken:
-		#input = Vector3.ZERO
+	if not dead:
+		apply_rolling(input)
+		apply_balance()
+		
+	if Input.is_action_just_pressed("jump") and is_on_floor():
+		apply_impulse(Vector3.UP * 20.0)
 	
-	apply_central_force(input * acceleration * mass)
-	
-	var horizontal_velocity = Vector3(linear_velocity.x, 0, linear_velocity.z)
-	
-	if horizontal_velocity.length() > max_speed:
-		horizontal_velocity = horizontal_velocity.normalized() * max_speed
-		linear_velocity.x = horizontal_velocity.x
-		linear_velocity.z = horizontal_velocity.z
-	
-	apply_torque(Vector3(input.z, 0, -input.x) * 3.0)
-	
-	if Input.is_action_just_pressed("special") and not dead:
-		die()
-	
-	if key_jump and is_on_floor():
-		apply_impulse(Vector3(0.0, 20.0, 0.0))
+	#input = input.rotated(Vector3.UP, phantom_camera_3d.get_third_person_rotation().y)
+	#
+	#
+	#
+	#if input.x != 0.0:
+		#apply_central_force(input * acceleration * mass)
+	#
+	#var horizontal_velocity = Vector3(linear_velocity.x, 0, linear_velocity.z)
+	#
+	#if horizontal_velocity.length() > max_speed:
+		#horizontal_velocity = horizontal_velocity.normalized() * max_speed
+		#linear_velocity.x = horizontal_velocity.x
+		#linear_velocity.z = horizontal_velocity.z
+	#
+	#
+	#if Input.is_action_just_pressed("special") and not dead:
+		#die()
+	#
+	#if key_jump and is_on_floor():
+		#apply_impulse(Vector3(0.0, 20.0, 0.0))
 
 
 func _integrate_forces(_state: PhysicsDirectBodyState3D) -> void:
@@ -188,3 +202,31 @@ func take_damage(damage: float) -> void:
 	health -= damage
 	UIMANAGER.show_damage_overlay()
 	UIMANAGER.set_health(health)
+
+
+func apply_rolling(input: Vector3) -> void:
+	var forward := -phantom_camera_3d.global_basis.z
+	var right := phantom_camera_3d.global_basis.x
+	forward.y = 0.0
+	right.y = 0.0
+	forward = forward.normalized()
+	right = right.normalized()
+	var roll_axis := right * input.z + forward * input.x
+	apply_torque(roll_axis * roll_torque)
+
+
+func apply_balance() -> void:
+	
+	var up_direction := global_basis.y
+	var target_up := Vector3.UP
+	var tilt_axis := up_direction.cross(target_up)
+	var forward := -phantom_camera_3d.global_basis.z
+	
+	forward.y = 0.0
+	forward = forward.normalized()
+	
+	var sideways_tilt := tilt_axis.dot(phantom_camera_3d.global_basis.x)
+	
+	var correction := phantom_camera_3d.global_basis.x * sideways_tilt
+	
+	apply_torque(correction * balance_strength - angular_velocity * balance_damping)
