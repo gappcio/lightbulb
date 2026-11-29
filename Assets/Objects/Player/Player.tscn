@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_u2wvo"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_sc0tq"]
-friction = 0.32
+friction = 0.78
 bounce = 0.37
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_kx2ph"]
