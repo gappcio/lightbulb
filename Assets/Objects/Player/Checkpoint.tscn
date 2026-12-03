@@ -13,6 +13,8 @@ size = Vector3(2.1, 2.4, 2.2)
 size = Vector3(2.1, 2.4, 2.2)
 
 [node name="Checkpoint" type="StaticBody3D" unique_id=1842449638]
+collision_layer = 0
+collision_mask = 0
 script = ExtResource("1_vmfbr")
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=1484255913]

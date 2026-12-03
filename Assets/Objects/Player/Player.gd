@@ -6,10 +6,15 @@ class_name Player
 @export var max_health: float = 100.0
 
 
-@export var roll_torque: float = 65.0
-@export var balance_strength: float = 12.0
-@export var balance_damping: float = 3.0
+@export var push_force: float = 25.0
+@export var roll_torque: float = 5.0
+@export var tip_torque: float = 4.0 * 9.8 * 0.798 * 1.5
 @export var max_roll_speed: float = 8.0
+@export var jump_strength: float = 30.0
+
+
+## 0.0: wall, 0.5: 45 degree slope, 1.0: flat
+@export var jumping_angle_threshold: float = 0.4
 
 
 var key_left
@@ -26,13 +31,16 @@ var dead: bool = false
 
 
 var fall_vector: Vector3 = Vector3.ZERO
-var collision_damage_threshold: float = 22.0
+var collision_damage_threshold: float = 32.0
 var collision_damage_cooldown: float = 0.5
 
 var collision_damage_timer: float = 0.0
 
 var death_timer: float = 2.0
 var death_timer_max: float = 2.0
+
+var jump_buffer: float = 0.0
+var jump_buffer_max: float = 0.3
 
 enum BULB_CONDITION {
 	normal,
@@ -44,13 +52,14 @@ enum BULB_CONDITION {
 
 @onready var phantom_camera_3d: PhantomCamera3D = $PhantomCamera3D
 @onready var marker_mass_center: Marker3D = $MarkerMassCenter
+@onready var marker_bulb_center: Marker3D = $MarkerBulbCenter
 
 
 func _ready() -> void:
-	center_of_mass = marker_mass_center.position
+	pass
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	
 	if health <= 0.0 and not dead:
 		die()
@@ -65,7 +74,6 @@ func _process(delta: float) -> void:
 		condition = BULB_CONDITION.almost_broken
 	else:
 		condition = BULB_CONDITION.broken
-	
 
 
 func _unhandled_input(event) -> void:
@@ -93,25 +101,37 @@ func _unhandled_input(event) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	key_left = Input.is_action_pressed("left")
-	key_right = Input.is_action_pressed("right")
-	key_up = Input.is_action_pressed("forward")
-	key_down = Input.is_action_pressed("backward")
-	key_jump = Input.is_action_just_pressed("jump")
-	
+
 	var input := Vector3.ZERO
-	
 	input.x = Input.get_axis("left", "right")
 	input.z = Input.get_axis("forward", "backward")
-	
-	input = input.normalized()
+	input = input.limit_length(1.0)
+
+	if input == Vector3.ZERO:
+		center_of_mass.x = lerp(center_of_mass.x, marker_mass_center.position.x, 0.2)
+		center_of_mass.y = lerp(center_of_mass.y, marker_mass_center.position.y, 0.2)
+		center_of_mass.z = lerp(center_of_mass.z, marker_mass_center.position.z, 0.2)
+	else:
+		center_of_mass.x = lerp(center_of_mass.x, marker_bulb_center.position.x, 0.2)
+		center_of_mass.y = lerp(center_of_mass.y, marker_bulb_center.position.y, 0.2)
+		center_of_mass.z = lerp(center_of_mass.z, marker_bulb_center.position.z, 0.2)
 	
 	if not dead:
 		apply_rolling(input)
-		apply_balance()
-		
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		apply_impulse(Vector3.UP * 20.0)
+	
+	if Input.is_action_just_pressed("jump"):
+		jump_buffer = jump_buffer_max
+	else:
+		if jump_buffer <= 0.0:
+			jump_buffer = 0.0
+		else:
+			jump_buffer -= delta
+	
+	if jump_buffer > 0.0 and is_on_floor():
+		apply_impulse(Vector3.UP * jump_strength)
+		jump_buffer = 0.0
+	
+	print(global_basis.y.normalized())
 	
 	#input = input.rotated(Vector3.UP, phantom_camera_3d.get_third_person_rotation().y)
 	#
@@ -135,8 +155,20 @@ func _physics_process(delta: float) -> void:
 		#apply_impulse(Vector3(0.0, 20.0, 0.0))
 
 
+func get_move_direction(input: Vector3) -> Vector3:
+	var forward: Vector3 = -phantom_camera_3d.global_basis.z
+	var right: Vector3 = phantom_camera_3d.global_basis.x
+	forward.y = 0.0
+	right.y = 0.0
+	forward = forward.normalized()
+	right = right.normalized()
+	return (right * input.x + forward * -input.z).limit_length(1.0)
+
+
 func _integrate_forces(_state: PhysicsDirectBodyState3D) -> void:
 	state = _state
+	
+	_state.angular_velocity = _state.angular_velocity.limit_length(max_roll_speed)
 	
 	if collision_damage_timer > 0.0:
 		collision_damage_timer -= _state.step
@@ -161,14 +193,12 @@ func _integrate_forces(_state: PhysicsDirectBodyState3D) -> void:
 
 
 func is_on_floor() -> bool:
-	var on_floor: bool = false
-	var i := 0
-	if state:
-		while i < state.get_contact_count():
-			var normal := state.get_contact_local_normal(i)
-			on_floor = normal.dot(Vector3.UP) > 0.99
-			i += 1
-	return on_floor
+	if not state:
+		return false
+	for i in state.get_contact_count():
+		if state.get_contact_local_normal(i).dot(Vector3.UP) > jumping_angle_threshold:
+			return true
+	return false
 
 
 func die() -> void:
@@ -205,28 +235,18 @@ func take_damage(damage: float) -> void:
 
 
 func apply_rolling(input: Vector3) -> void:
-	var forward := -phantom_camera_3d.global_basis.z
-	var right := phantom_camera_3d.global_basis.x
-	forward.y = 0.0
-	right.y = 0.0
-	forward = forward.normalized()
-	right = right.normalized()
-	var roll_axis := right * input.z + forward * input.x
-	apply_torque(roll_axis * roll_torque)
-
-
-func apply_balance() -> void:
+	if input == Vector3.ZERO or not is_on_floor():
+		return
+		
+	var move_dir := get_move_direction(input)
+	if move_dir == Vector3.ZERO:
+		return
+		
+	var long_axis := global_basis.y.normalized()
+	var torque := Vector3.UP.cross(move_dir)
 	
-	var up_direction := global_basis.y
-	var target_up := Vector3.UP
-	var tilt_axis := up_direction.cross(target_up)
-	var forward := -phantom_camera_3d.global_basis.z
+	var roll_part := long_axis * torque.dot(long_axis)
+	var tip_part := torque - roll_part
 	
-	forward.y = 0.0
-	forward = forward.normalized()
-	
-	var sideways_tilt := tilt_axis.dot(phantom_camera_3d.global_basis.x)
-	
-	var correction := phantom_camera_3d.global_basis.x * sideways_tilt
-	
-	apply_torque(correction * balance_strength - angular_velocity * balance_damping)
+	apply_torque(roll_part * roll_torque + tip_part * tip_torque)
+	apply_central_force(move_dir * push_force)

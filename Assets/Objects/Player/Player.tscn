@@ -7,14 +7,19 @@
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_u2wvo"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_sc0tq"]
-friction = 0.78
+friction = 0.84
 bounce = 0.37
+absorbent = true
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_kx2ph"]
 radius = 0.4494186
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_u2wvo"]
 radius = 0.34402436
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_u2wvo"]
+height = 0.6361389
+radius = 0.20996094
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_22cvf"]
 radius = 0.2055664
@@ -38,12 +43,13 @@ script = ExtResource("3_u2wvo")
 collision_mask = 10
 mass = 4.0
 physics_material_override = SubResource("PhysicsMaterial_sc0tq")
+gravity_scale = 1.5
 center_of_mass_mode = 1
 center_of_mass = Vector3(0, -0.04, 0)
 can_sleep = false
 continuous_cd = true
 contact_monitor = true
-max_contacts_reported = 8
+max_contacts_reported = 16
 linear_damp = 0.16
 angular_damp = 0.11
 script = ExtResource("1_uro77")
@@ -57,8 +63,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38829935, 0)
 shape = SubResource("SphereShape3D_u2wvo")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1299102470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1623109, 0)
+shape = SubResource("CylinderShape3D_u2wvo")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="." unique_id=1558979267]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11770946, 0)
 shape = SubResource("CapsuleShape3D_22cvf")
+disabled = true
 
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="." unique_id=558526588]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25456685, 0)
@@ -104,7 +115,7 @@ draw_follow_line = true
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="MarkerBulbCenter" type="Marker3D" parent="." unique_id=837166222]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.070610404, 0)
 
 [node name="MarkerMassCenter" type="Marker3D" parent="." unique_id=237828527]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15640357, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1655494, 0)
