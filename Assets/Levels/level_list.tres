@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LevelList" format=3 uid="uid://b6j36k4rgupos"]
+
+[ext_resource type="Script" uid="uid://ct5vy0isa01qy" path="res://Assets/Levels/LevelData.gd" id="1_esi2f"]
+[ext_resource type="Script" uid="uid://isecl684k3x0" path="res://Assets/Levels/LevelList.gd" id="2_viwyx"]
+
+[sub_resource type="Resource" id="Resource_ur34a"]
+script = ExtResource("1_esi2f")
+level_name = "Devroom"
+scene_path = "uid://ngk5hroa1mh0"
+metadata/_custom_type_script = "uid://ct5vy0isa01qy"
+
+[resource]
+script = ExtResource("2_viwyx")
+levels = Array[ExtResource("1_esi2f")]([SubResource("Resource_ur34a")])
+metadata/_custom_type_script = "uid://isecl684k3x0"

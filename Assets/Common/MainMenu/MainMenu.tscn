@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://gktbk81372lo"]
+
+[ext_resource type="Script" uid="uid://b7r2hicj5dh4f" path="res://Assets/Common/MainMenu/MainMenu.gd" id="1_73ht5"]
+[ext_resource type="Texture2D" uid="uid://cadus1f2qtqca" path="res://Assets/Common/MainMenu/zarowa.png" id="1_aq445"]
+
+[node name="MainMenu" type="Control" unique_id=272412618]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_73ht5")
+
+[node name="GameNameLabel" type="Label" parent="." unique_id=1637545563]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -360.0
+offset_right = 360.0
+offset_bottom = 389.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 163
+text = "zaruwka"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuButtons" type="VBoxContainer" parent="." unique_id=131630324]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 42.18
+offset_top = -74.0
+offset_right = 532.18066
+offset_bottom = 540.0
+grow_vertical = 2
+theme_override_constants/separation = 22
+alignment = 1
+
+[node name="ButtonStartNewGame" type="Button" parent="MenuButtons" unique_id=529538637]
+layout_mode = 2
+theme_override_font_sizes/font_size = 61
+text = "Start New Game"
+
+[node name="ButtonContinue" type="Button" parent="MenuButtons" unique_id=2020604249]
+layout_mode = 2
+theme_override_font_sizes/font_size = 61
+text = "Continue"
+
+[node name="ButtonOptions" type="Button" parent="MenuButtons" unique_id=1161673995]
+layout_mode = 2
+theme_override_font_sizes/font_size = 61
+text = "Options"
+
+[node name="ButtonCustomization" type="Button" parent="MenuButtons" unique_id=691696582]
+layout_mode = 2
+theme_override_font_sizes/font_size = 61
+text = "Customization"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1760418420]
+custom_maximum_size = Vector2(600, 600)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -297.0
+offset_top = 389.0
+offset_right = 303.0
+offset_bottom = 449.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_aq445")
+
+[connection signal="pressed" from="MenuButtons/ButtonStartNewGame" to="." method="_on_button_start_new_game_pressed"]

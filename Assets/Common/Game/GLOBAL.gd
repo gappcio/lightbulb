@@ -13,3 +13,4 @@ const MAT_CHECKPOINT_DISABLED = preload("uid://duq2wuscxh6uv")
 
 
 # LOAD SCENES
+const SCENE_PLAYER = preload("uid://bq00wjhq3ifao")

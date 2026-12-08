@@ -24,11 +24,13 @@ buses/default_bus_layout="uid://clr45rgflly1k"
 PhantomCameraManager="*uid://duq6jhf6unyis"
 UIMANAGER="*uid://br7b7wn46di5e"
 GLOBAL="*uid://dvthe2mfwam04"
+PauseMenu="*uid://sfo22j4xu4h6"
 
 [display]
 
+window/size/viewport_width=1920
+window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [dotnet]
 
@@ -53,6 +55,7 @@ folder_colors={
 
 checkpoints=""
 level_container=""
+player_container=""
 
 [input]
 

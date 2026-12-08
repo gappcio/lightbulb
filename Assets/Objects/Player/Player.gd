@@ -31,7 +31,7 @@ var dead: bool = false
 
 
 var fall_vector: Vector3 = Vector3.ZERO
-var collision_damage_threshold: float = 32.0
+var collision_damage_threshold: float = 28.0
 var collision_damage_cooldown: float = 0.5
 
 var collision_damage_timer: float = 0.0
@@ -80,7 +80,6 @@ func _unhandled_input(event) -> void:
   # Trigger whenever the mouse moves.
 	if event is InputEventMouseMotion:
 		var pcam_rotation_degrees: Vector3
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	# Assigns the current 3D rotation of the SpringArm3D node - to start off where it is in the editor.
 		pcam_rotation_degrees = phantom_camera_3d.get_third_person_rotation_degrees()
 
@@ -131,7 +130,7 @@ func _physics_process(delta: float) -> void:
 		apply_impulse(Vector3.UP * jump_strength)
 		jump_buffer = 0.0
 	
-	print(global_basis.y.normalized())
+	#print(global_basis.y.normalized())
 	
 	#input = input.rotated(Vector3.UP, phantom_camera_3d.get_third_person_rotation().y)
 	#
@@ -212,7 +211,7 @@ func die() -> void:
 	# move player to checkpoint
 	
 	var active_checkpoint: Checkpoint
-	for node in GLOBAL.game.checkpoint_list:
+	for node in GLOBAL.game.current_level.checkpoint_list:
 		if node.active:
 			active_checkpoint = node
 	
@@ -224,7 +223,7 @@ func die() -> void:
 	global_position = active_checkpoint.global_position
 	
 	
-	health = 1.00 #TODO what happens after death
+	health = 100.00 #TODO what happens after death
 	dead = false
 
 

@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://sfo22j4xu4h6"]
+
+[ext_resource type="Script" uid="uid://c5toc0o3tbowv" path="res://Assets/Common/PauseMenu/PauseMenu.gd" id="1_1adp0"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1727713920]
+process_mode = 3
+script = ExtResource("1_1adp0")
+
+[node name="PauseMenuControl" type="Control" parent="." unique_id=1900546688]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PauseLabel" type="Label" parent="PauseMenuControl" unique_id=210592435]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 702.5
+offset_top = 64.0
+offset_right = 1177.5
+offset_bottom = 233.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 123
+text = "PAUSED"
+
+[node name="TimerLabel" type="Label" parent="PauseMenuControl" unique_id=1851193960]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 1464.88
+offset_top = 64.0
+offset_right = 1856.88
+offset_bottom = 119.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 40
+text = "<time>"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenuControl" unique_id=1729432972]
+custom_maximum_size = Vector2(512, -1)
+layout_mode = 0
+offset_left = 64.0
+offset_top = 64.0
+offset_right = 576.0
+offset_bottom = 402.0
+theme_override_constants/separation = 18
+
+[node name="ButtonExitGame" type="Button" parent="PauseMenuControl/VBoxContainer" unique_id=114959561]
+layout_mode = 2
+theme_override_font_sizes/font_size = 68
+text = "Exit Game"
+
+[node name="ButtonOptions" type="Button" parent="PauseMenuControl/VBoxContainer" unique_id=540229356]
+layout_mode = 2
+theme_override_font_sizes/font_size = 68
+text = "Options"
+
+[node name="ButtonLoadCheckpoint" type="Button" parent="PauseMenuControl/VBoxContainer" unique_id=894778454]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 46
+text = "Load Last Checkpoint"
+
+[connection signal="pressed" from="PauseMenuControl/VBoxContainer/ButtonExitGame" to="." method="_on_button_exit_game_pressed"]
+[connection signal="pressed" from="PauseMenuControl/VBoxContainer/ButtonLoadCheckpoint" to="." method="_on_button_load_checkpoint_pressed"]

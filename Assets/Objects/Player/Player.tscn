@@ -53,6 +53,7 @@ max_contacts_reported = 16
 linear_damp = 0.16
 angular_damp = 0.11
 script = ExtResource("1_uro77")
+max_roll_speed = 12.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1181749807]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.654, 0)

@@ -7,7 +7,7 @@ class_name UI
 
 
 func _process(_delta: float) -> void:
-	pass
+	visible = GLOBAL.game.is_in_game
 
 
 func show_damage_overlay() -> void:
