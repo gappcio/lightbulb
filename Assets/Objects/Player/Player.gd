@@ -11,7 +11,7 @@ class_name Player
 @export var tip_torque: float = 4.0 * 9.8 * 0.798 * 1.5
 @export var max_roll_speed: float = 8.0
 @export var jump_strength: float = 30.0
-
+@export var collision_damage_threshold: float = 20.0
 
 ## 0.0: wall, 0.5: 45 degree slope, 1.0: flat
 @export var jumping_angle_threshold: float = 0.4
@@ -31,7 +31,6 @@ var dead: bool = false
 
 
 var fall_vector: Vector3 = Vector3.ZERO
-var collision_damage_threshold: float = 28.0
 var collision_damage_cooldown: float = 0.5
 
 var collision_damage_timer: float = 0.0
@@ -201,6 +200,7 @@ func is_on_floor() -> bool:
 
 
 func die() -> void:
+	UIMANAGER.show_message()
 	dead = true
 	#Engine.time_scale = 0.2
 	# spawn dead player
@@ -223,7 +223,7 @@ func die() -> void:
 	global_position = active_checkpoint.global_position
 	
 	
-	health = 100.00 #TODO what happens after death
+	health = 100.00 
 	dead = false
 
 
