@@ -2,16 +2,21 @@ extends RigidBody3D
 class_name Player
 
 
+@export_group("Health")
 @export var health: float = 100.0
 @export var max_health: float = 100.0
 
-
+@export_group("Physics")
 @export var push_force: float = 25.0
 @export var roll_torque: float = 5.0
 @export var tip_torque: float = 4.0 * 9.8 * 0.798 * 1.5
 @export var max_roll_speed: float = 8.0
 @export var jump_strength: float = 30.0
+
+@export_group("Damage")
 @export var collision_damage_threshold: float = 20.0
+@export var damage_multiplier_threshold: float = 30.0
+
 
 ## 0.0: wall, 0.5: 45 degree slope, 1.0: flat
 @export var jumping_angle_threshold: float = 0.4
@@ -186,7 +191,10 @@ func _integrate_forces(_state: PhysicsDirectBodyState3D) -> void:
 	
 	if impact > collision_damage_threshold and collision_damage_timer <= 0.0:
 		var damage := (impact - collision_damage_threshold)
-		take_damage(damage * 2.0)
+		var damage_multiplier := 1.0
+		if damage > damage_multiplier_threshold:
+			damage_multiplier = 3.0
+		take_damage(damage * damage_multiplier)
 		collision_damage_timer = collision_damage_cooldown
 
 
@@ -221,6 +229,8 @@ func die() -> void:
 	freeze = false
 	visible = true
 	global_position = active_checkpoint.global_position
+	linear_velocity = Vector3.ZERO
+	angular_velocity = Vector3.ZERO
 	
 	
 	health = 100.00 

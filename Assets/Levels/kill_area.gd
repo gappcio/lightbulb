@@ -2,6 +2,7 @@ extends Area3D
 
 
 
-func _on_body_entered(body: RigidBody3D) -> void:
-	print("entered")
-	body.die()
+func _on_body_entered(body: Node3D) -> void:
+	#print("entered")
+	if body is Player:
+		body.die()

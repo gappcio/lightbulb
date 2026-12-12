@@ -53,11 +53,9 @@ max_contacts_reported = 16
 linear_damp = 0.16
 angular_damp = 0.11
 script = ExtResource("1_uro77")
-health = 30.0
-max_health = 30.0
 max_roll_speed = 9.0
 jump_strength = 37.0
-collision_damage_threshold = 28.0
+collision_damage_threshold = 30.0
 jumping_angle_threshold = 0.25
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1181749807]

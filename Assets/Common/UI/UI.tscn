@@ -48,9 +48,10 @@ show_percentage = false
 
 [node name="Message" type="Label" parent="." unique_id=2132433721]
 layout_mode = 0
-offset_left = 883.0
-offset_top = 178.0
-offset_right = 923.0
-offset_bottom = 201.0
+offset_left = 608.0
+offset_top = 110.99999
+offset_right = 1079.6418
+offset_bottom = 287.86566
 scale = Vector2(2.6799998, 2.6799998)
 horizontal_alignment = 1
+resize_font_to_fit = true

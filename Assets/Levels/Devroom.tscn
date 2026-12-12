@@ -259,23 +259,23 @@ mesh = SubResource("BoxMesh_g4v7s")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.4495, 10.735413, 4.979331)
 shape = SubResource("ConcavePolygonShape3D_46juh")
 
+[node name="SM_METALL_BOX5" parent="Walls" unique_id=16133598 instance=ExtResource("3_bur0h")]
+transform = Transform3D(12.006237, 0, 0, 0, 0.13751906, 0, 0, 0, 3.415952, 20.15217, 6.6618843, 7.0785074)
+
+[node name="SM_Cargo_Barrel" parent="Walls" unique_id=291045610 instance=ExtResource("24_6jftn")]
+transform = Transform3D(10, 0, 0, 0, 11.630169, 0, 0, 0, 10, -2.8590794, 0, 12.061137)
+
+[node name="SM_Engine_Oil" parent="Walls" unique_id=762971306 instance=ExtResource("25_yuy1t")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 4.2229786, 9.355161, 4.9101973)
+
 [node name="CheckpointGroup" parent="." unique_id=262829661 instance=ExtResource("2_2xgqf")]
 
 [node name="Checkpoint" parent="CheckpointGroup" unique_id=1842449638 instance=ExtResource("3_dnr7e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.985271, 1.6390822, 3.6112642)
+active = true
 
 [node name="Checkpoint2" parent="CheckpointGroup" unique_id=827987305 instance=ExtResource("3_dnr7e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.508759, 9.809077, 2.1746423)
-active = true
-
-[node name="SM_METALL_BOX" parent="." unique_id=16133598 instance=ExtResource("3_bur0h")]
-transform = Transform3D(12.006237, 0, 0, 0, 0.13751906, 0, 0, 0, 3.415952, 20.15217, 6.6618843, 7.0785074)
-
-[node name="SM_Cargo_Barrel" parent="." unique_id=291045610 instance=ExtResource("24_6jftn")]
-transform = Transform3D(10, 0, 0, 0, 11.630169, 0, 0, 0, 10, -2.8590794, 0, 12.061137)
-
-[node name="SM_Engine_Oil" parent="." unique_id=762971306 instance=ExtResource("25_yuy1t")]
-transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 4.2229786, 9.355161, 4.9101973)
 
 [node name="Kill Area" type="Area3D" parent="." unique_id=1212016566]
 transform = Transform3D(0.9996326, 0.023761753, -0.013038693, -0.023846354, 0.9996953, -0.0063718865, 0.012883313, 0.006680471, 0.9998947, -21.36152, 0.495862, 0)
