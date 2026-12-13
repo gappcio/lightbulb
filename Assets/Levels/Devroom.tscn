@@ -20,9 +20,19 @@
 [ext_resource type="PackedScene" uid="uid://b230msqt6raa8" path="res://Assets/Asset_pack/Prefabs/SM_STORAGE_TANKS_01.prefab.scn" id="18_igrn3"]
 [ext_resource type="Material" uid="uid://bfpst6cw8q6ge" path="res://Assets/Asset_pack/Materials/Black.material" id="18_lb80y"]
 [ext_resource type="PackedScene" uid="uid://seh41j2fdao8" path="res://Assets/Asset_pack/Prefabs/SM_Scrap_Metal_03.prefab.scn" id="19_hv1mu"]
+[ext_resource type="PackedScene" uid="uid://dvj6w51ntaywi" path="res://Assets/Asset_pack/Prefabs/SM_Barrel_Broken_02.prefab.scn" id="21_kxpv3"]
 [ext_resource type="PackedScene" uid="uid://bk62bbsvfl4sg" path="res://Assets/Asset_pack/Prefabs/SM_Cargo_Barrel.prefab.scn" id="24_6jftn"]
 [ext_resource type="Script" uid="uid://b8keql2lrwql8" path="res://Assets/Levels/kill_area.gd" id="24_kxpv3"]
+[ext_resource type="PackedScene" uid="uid://dkrpmwgmlq0w1" path="res://Assets/Asset_pack/Prefabs/SM_CART_WITH_TOOLS.prefab.scn" id="25_46juh"]
 [ext_resource type="PackedScene" uid="uid://coar43s0velpd" path="res://Assets/Asset_pack/Prefabs/SM_Engine_Oil.prefab.scn" id="25_yuy1t"]
+[ext_resource type="PackedScene" uid="uid://dvcebjgmajmhw" path="res://Assets/Asset_pack/Prefabs/SM_Construction_Coil_02.prefab.scn" id="26_7x2yx"]
+[ext_resource type="PackedScene" uid="uid://c8g8354awd32c" path="res://Assets/Asset_pack/Prefabs/SM_Large_Wood_Box.prefab.scn" id="27_46juh"]
+[ext_resource type="PackedScene" uid="uid://8l6weuxpwior" path="res://Assets/Asset_pack/Prefabs/SM_CARGO.prefab.scn" id="28_tgr38"]
+[ext_resource type="PackedScene" uid="uid://klq7m0o6umqb" path="res://Assets/Asset_pack/Prefabs/SM_Axe.prefab.scn" id="30_lp3gm"]
+[ext_resource type="PackedScene" uid="uid://ccuy01ubywkbo" path="res://Assets/Asset_pack/Prefabs/SM_Spray_Paint.prefab.scn" id="31_hxu23"]
+[ext_resource type="PackedScene" uid="uid://bi6qi8tn47rib" path="res://Assets/Asset_pack/Prefabs/SM_Cardboard_Box_01_Open.prefab.scn" id="32_lp3gm"]
+[ext_resource type="PackedScene" uid="uid://dvhxihu1x3f1o" path="res://Assets/Asset_pack/Prefabs/SM_Cardboard_Box_03_Closed.prefab.scn" id="33_hxu23"]
+[ext_resource type="PackedScene" uid="uid://v6mfvamnsoa8" path="res://Assets/Asset_pack/Prefabs/SM_Matchbox.prefab.scn" id="34_fskye"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sa2nb"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -79,6 +89,15 @@ size = Vector3(82.04027, 1, 39.431217)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yuy1t"]
 size = Vector3(83.75048, 1, 7.578768)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hxu23"]
+top_radius = 0.04638672
+bottom_radius = 0.04638672
+height = 0.5138855
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_fskye"]
+height = 0.52001953
+radius = 0.05908203
 
 [node name="Devroom" type="Node3D" unique_id=1131316022]
 script = ExtResource("1_dnr7e")
@@ -268,14 +287,65 @@ transform = Transform3D(10, 0, 0, 0, 11.630169, 0, 0, 0, 10, -2.8590794, 0, 12.0
 [node name="SM_Engine_Oil" parent="Walls" unique_id=762971306 instance=ExtResource("25_yuy1t")]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 4.2229786, 9.355161, 4.9101973)
 
+[node name="SM_Barrel_Broken_02" parent="Walls" unique_id=1921913414 instance=ExtResource("21_kxpv3")]
+transform = Transform3D(0.42865604, 0, -9.990808, -1.2747984, 9.918261, -0.054695282, 9.909143, 1.275971, 0.42515224, 50.27089, -0.370131, 8.474045)
+
+[node name="SM_Barrel_Broken_03" parent="Walls" unique_id=1655118310 instance=ExtResource("21_kxpv3")]
+transform = Transform3D(-7.3864393, -0.9125509, 6.6789026, -1.2747984, 9.918261, -0.05469534, -6.6193185, -0.8918258, -7.4423957, 57.495438, -0.370131, 10.226248)
+
+[node name="SM_THERMITE_MIXTURE" type="Node3D" parent="Walls" unique_id=1234323615]
+transform = Transform3D(-4.12244e-07, -9.431042, -3.3249722, 10, -4.3711393e-07, 0, -1.4533917e-07, -3.3249722, 9.431042, 65.340004, 9.41675, 18.398842)
+
+[node name="SM_CART_WITH_TOOLS" parent="Walls" unique_id=896899575 instance=ExtResource("25_46juh")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 33.686398, -0.3942566, 6.813904)
+
+[node name="SM_Construction_Coil_02" parent="Walls" unique_id=99251977 instance=ExtResource("26_7x2yx")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 41.876915, 0.0050939987, 11.518148)
+
+[node name="SM_Large_Wood_Box2" parent="Walls" unique_id=1891326868 instance=ExtResource("27_46juh")]
+transform = Transform3D(0.3269329, 0, 8.99406, 0, 9, 0, -8.99406, 0, 0.3269329, 64.4106, 1.9073486e-06, 16.002731)
+
+[node name="SM_CARGO" parent="Walls" unique_id=1697539547 instance=ExtResource("28_tgr38")]
+transform = Transform3D(6.671336, 0, -7.44938, 0, 10, 0, 7.44938, 0, 6.671336, 61.92761, 0.011360168, 33.94996)
+
+[node name="SM_Axe" parent="Walls" unique_id=1069573296 instance=ExtResource("30_lp3gm")]
+transform = Transform3D(7.9561586, 6.0580153, 2.648043e-07, 0, -4.3711393e-07, 10, 6.0580153, -7.9561586, -3.4777477e-07, 37.998592, 7.150454, 11.422693)
+
+[node name="SM_A_TIN_OF_PAINT_RED_CLOSED4" parent="Walls" unique_id=655636351 instance=ExtResource("15_58qhs")]
+transform = Transform3D(9.1659155, 0, -3.998249, 0, 10, 0, 3.998249, 0, 9.1659155, 38.75241, 6.9185157, 13.982438)
+
+[node name="SM_BUILDING_LAMP2" parent="Walls" unique_id=2072518626 instance=ExtResource("13_58qhs")]
+transform = Transform3D(3.5, 0, 6.062178, 0, 7, 0, -6.062178, 0, 3.5, 45.233078, 6.7997875, 7.8913155)
+
+[node name="SM_Spray_Paint" parent="Walls" unique_id=222654623 instance=ExtResource("31_hxu23")]
+transform = Transform3D(7.6346188, 0, 6.4585285, 0, 10, 0, -6.4585285, 0, 7.6346188, 39.78526, 6.9540935, 15.576885)
+
+[node name="SM_Cardboard_Box_01_Open" parent="Walls" unique_id=1470306194 instance=ExtResource("32_lp3gm")]
+transform = Transform3D(9.505541, 0, 3.1055882, 0, 10, 0, -3.1055882, 0, 9.505541, 43.574455, 6.915094, 15.370052)
+
+[node name="SM_Cardboard_Box_03_Closed" parent="Walls" unique_id=383206367 instance=ExtResource("33_hxu23")]
+transform = Transform3D(6.7348986, 0, -1.9081768, 0, 7, 0, 1.9081768, 0, 6.7348986, 62.02125, 8.717362, 22.451385)
+
+[node name="SM_Cardboard_Box_01_Closed2" parent="Walls" unique_id=382609291 instance=ExtResource("17_c4ng7")]
+transform = Transform3D(9.999999, 0, 0, 0, 9.896524, -1.4348458, 0, 1.4348458, 9.896524, 66.21689, 8.950931, 21.685717)
+
+[node name="SM_Matchbox" parent="Walls" unique_id=1537801208 instance=ExtResource("34_fskye")]
+transform = Transform3D(4.9999995, 0, -8.6602545, 0, 10, 0, 8.6602545, 0, 4.9999995, 67.2261, 9.056729, 9.74192)
+
 [node name="CheckpointGroup" parent="." unique_id=262829661 instance=ExtResource("2_2xgqf")]
 
 [node name="Checkpoint" parent="CheckpointGroup" unique_id=1842449638 instance=ExtResource("3_dnr7e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.985271, 1.6390822, 3.6112642)
-active = true
 
 [node name="Checkpoint2" parent="CheckpointGroup" unique_id=827987305 instance=ExtResource("3_dnr7e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.508759, 9.809077, 2.1746423)
+
+[node name="Checkpoint3" parent="CheckpointGroup" unique_id=168349746 instance=ExtResource("3_dnr7e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.39414, 6.6679587, 6.9912496)
+
+[node name="Checkpoint4" parent="CheckpointGroup" unique_id=1992252284 instance=ExtResource("3_dnr7e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.1023, 9.767941, 13.982499)
+active = true
 
 [node name="Kill Area" type="Area3D" parent="." unique_id=1212016566]
 transform = Transform3D(0.9996326, 0.023761753, -0.013038693, -0.023846354, 0.9996953, -0.0063718865, 0.012883313, 0.006680471, 0.9998947, -21.36152, 0.495862, 0)
@@ -293,5 +363,476 @@ shape = SubResource("BoxShape3D_6jftn")
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="Kill Area" unique_id=1985281434]
 transform = Transform3D(0.9992982, -0.037456565, 0.0002595622, 0.037456688, 0.99929816, -0.00047777718, -0.00024148414, 0.00048716422, 0.9999998, 47.621437, 1.0220647, -10.311356)
 shape = SubResource("BoxShape3D_yuy1t")
+
+[node name="RigidBody" type="Node3D" parent="." unique_id=52695478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.142544, 0)
+
+[node name="Nail" type="RigidBody3D" parent="RigidBody" unique_id=1698456487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.665585, 5.802515, 17.138134)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail" unique_id=791377999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail" unique_id=2141616916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail2" type="RigidBody3D" parent="RigidBody" unique_id=1566194781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.92303, 5.802515, 17.138134)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail2" unique_id=766274882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail2" unique_id=51232991]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail3" type="RigidBody3D" parent="RigidBody" unique_id=2099272613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.21013, 5.802515, 17.138134)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail3" unique_id=506265880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail3" unique_id=1365561266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail4" type="RigidBody3D" parent="RigidBody" unique_id=832973621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.665585, 5.802515, 17.138134)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail4" unique_id=1243875857]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail4" unique_id=990535740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail5" type="RigidBody3D" parent="RigidBody" unique_id=1692823379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.92303, 5.802515, 17.138134)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail5" unique_id=1131294642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail5" unique_id=1357111897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail6" type="RigidBody3D" parent="RigidBody" unique_id=237624363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.21013, 5.802515, 17.138134)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail6" unique_id=767878499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail6" unique_id=1780040865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail7" type="RigidBody3D" parent="RigidBody" unique_id=465047014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.665585, 5.802515, 16.797707)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail7" unique_id=1603657804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail7" unique_id=1069000542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail8" type="RigidBody3D" parent="RigidBody" unique_id=72135723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.92303, 5.802515, 16.797707)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail8" unique_id=1174948301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail8" unique_id=1579042943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail9" type="RigidBody3D" parent="RigidBody" unique_id=1520462092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.21013, 5.802515, 16.797707)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail9" unique_id=2086041185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail9" unique_id=1702543338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail10" type="RigidBody3D" parent="RigidBody" unique_id=1700693283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.44472, 5.802515, 16.797707)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail10" unique_id=1130944870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail10" unique_id=438418981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail11" type="RigidBody3D" parent="RigidBody" unique_id=1281234254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.70216, 5.802515, 16.797707)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail11" unique_id=1066492267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail11" unique_id=1199237345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail12" type="RigidBody3D" parent="RigidBody" unique_id=1091315274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.98926, 5.802515, 16.797707)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail12" unique_id=242065142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail12" unique_id=1298698805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail13" type="RigidBody3D" parent="RigidBody" unique_id=2053403673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.665585, 5.802515, 17.397652)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail13" unique_id=1219686968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail13" unique_id=900162590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail14" type="RigidBody3D" parent="RigidBody" unique_id=1005106727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.92303, 5.802515, 17.397652)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail14" unique_id=1393779310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail14" unique_id=1358234471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail15" type="RigidBody3D" parent="RigidBody" unique_id=174046803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.21013, 5.802515, 17.397652)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail15" unique_id=1771450055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail15" unique_id=120922807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail16" type="RigidBody3D" parent="RigidBody" unique_id=846533610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.44472, 5.802515, 17.397652)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail16" unique_id=1274544621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail16" unique_id=334397723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail17" type="RigidBody3D" parent="RigidBody" unique_id=1618356527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.70216, 5.802515, 17.397652)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail17" unique_id=1033755099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail17" unique_id=259324891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail18" type="RigidBody3D" parent="RigidBody" unique_id=939524858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.98926, 5.802515, 17.397652)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail18" unique_id=2138123763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail18" unique_id=2131758704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail19" type="RigidBody3D" parent="RigidBody" unique_id=1651568472]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 64.28807, 6.538247, 16.791521)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail19" unique_id=1493852165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail19" unique_id=1981413559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail20" type="RigidBody3D" parent="RigidBody" unique_id=274358847]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 64.470116, 6.538247, 16.973562)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail20" unique_id=1927518847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail20" unique_id=1711923211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail21" type="RigidBody3D" parent="RigidBody" unique_id=1561049556]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 64.67313, 6.538247, 17.17657)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail21" unique_id=1460619642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail21" unique_id=504016212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail22" type="RigidBody3D" parent="RigidBody" unique_id=1026984551]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 64.839005, 6.538247, 17.342451)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail22" unique_id=293586130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail22" unique_id=1039770157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail23" type="RigidBody3D" parent="RigidBody" unique_id=1417074142]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 65.02105, 6.538247, 17.524492)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail23" unique_id=734078122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail23" unique_id=202580840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail24" type="RigidBody3D" parent="RigidBody" unique_id=1380059466]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 65.22405, 6.538247, 17.727499)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail24" unique_id=835435282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail24" unique_id=1031050176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail25" type="RigidBody3D" parent="RigidBody" unique_id=1220002494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.665585, 5.802515, 17.138134)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail25" unique_id=1702746012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail25" unique_id=1245189322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail26" type="RigidBody3D" parent="RigidBody" unique_id=812296175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.92303, 5.802515, 17.138134)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail26" unique_id=979453740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail26" unique_id=1129848398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail27" type="RigidBody3D" parent="RigidBody" unique_id=329379899]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.21013, 5.802515, 17.138134)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail27" unique_id=1300635852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail27" unique_id=1784300398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail28" type="RigidBody3D" parent="RigidBody" unique_id=896542225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.44472, 5.802515, 17.138134)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail28" unique_id=1641010869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail28" unique_id=23978841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail29" type="RigidBody3D" parent="RigidBody" unique_id=620758078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.70216, 5.802515, 17.138134)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail29" unique_id=1030392104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail29" unique_id=513648786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail30" type="RigidBody3D" parent="RigidBody" unique_id=2103830965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.98926, 5.802515, 17.138134)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail30" unique_id=1507413216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail30" unique_id=780273590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail31" type="RigidBody3D" parent="RigidBody" unique_id=1066312810]
+transform = Transform3D(0.9055622, 0, 0.4242135, 0, 1, 0, -0.4242135, 0, 0.9055622, 63.72762, 6.510043, 16.541044)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail31" unique_id=607497933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail31" unique_id=1143202525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail32" type="RigidBody3D" parent="RigidBody" unique_id=854050980]
+transform = Transform3D(0.9055622, 0, 0.4242135, 0, 1, 0, -0.4242135, 0, 0.9055622, 63.960754, 6.510043, 16.431831)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail32" unique_id=1701799094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail32" unique_id=1914378421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail33" type="RigidBody3D" parent="RigidBody" unique_id=1929347529]
+transform = Transform3D(0.9055622, 0, 0.4242135, 0, 1, 0, -0.4242135, 0, 0.9055622, 64.22074, 6.510043, 16.310041)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail33" unique_id=1653022627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail33" unique_id=472378876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail34" type="RigidBody3D" parent="RigidBody" unique_id=1307196020]
+transform = Transform3D(0.9055622, 0, 0.4242135, 0, 1, 0, -0.4242135, 0, 0.9055622, 64.433174, 6.510043, 16.210526)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail34" unique_id=1257812813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail34" unique_id=596884840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail35" type="RigidBody3D" parent="RigidBody" unique_id=352577052]
+transform = Transform3D(0.9055622, 0, 0.4242135, 0, 1, 0, -0.4242135, 0, 0.9055622, 64.666306, 6.510043, 16.101313)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail35" unique_id=326799544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail35" unique_id=1543365416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
+
+[node name="Nail36" type="RigidBody3D" parent="RigidBody" unique_id=657434499]
+transform = Transform3D(0.9055622, 0, 0.4242135, 0, 1, 0, -0.4242135, 0, 0.9055622, 64.926285, 6.510043, 15.979525)
+collision_layer = 2
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody/Nail36" unique_id=61929628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.74305725, 0)
+mesh = SubResource("CylinderMesh_hxu23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody/Nail36" unique_id=788270597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7354889, 0)
+shape = SubResource("CylinderShape3D_fskye")
 
 [connection signal="body_entered" from="Kill Area" to="Kill Area" method="_on_body_entered"]
