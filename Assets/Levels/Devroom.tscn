@@ -342,10 +342,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.508759, 9.809077, 2.1746423
 
 [node name="Checkpoint3" parent="CheckpointGroup" unique_id=168349746 instance=ExtResource("3_dnr7e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.39414, 6.6679587, 6.9912496)
+active = true
 
 [node name="Checkpoint4" parent="CheckpointGroup" unique_id=1992252284 instance=ExtResource("3_dnr7e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.1023, 9.767941, 13.982499)
-active = true
 
 [node name="Kill Area" type="Area3D" parent="." unique_id=1212016566]
 transform = Transform3D(0.9996326, 0.023761753, -0.013038693, -0.023846354, 0.9996953, -0.0063718865, 0.012883313, 0.006680471, 0.9998947, -21.36152, 0.495862, 0)
