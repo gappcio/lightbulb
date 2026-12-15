@@ -1,9 +1,16 @@
 [gd_scene format=3 uid="uid://c1q48kqowvo13"]
 
 [ext_resource type="PackedScene" uid="uid://3o3byr8sqsf7" path="res://Assets/Asset_pack/Prefabs/SM_Woods_01.prefab.scn" id="1_qmj55"]
+[ext_resource type="PackedScene" uid="uid://c3hi3l433petk" path="res://Assets/Models/Lightbulb/Lightbulb.glb" id="2_a8yxb"]
+[ext_resource type="PackedScene" uid="uid://gktbk81372lo" path="res://Assets/Common/MainMenu/MainMenu.tscn" id="3_mtw3r"]
 
 [node name="Node3D" type="Node3D" unique_id=253258494]
 transform = Transform3D(0.999808, -0.017085211, 0.009593687, 0.017101405, 0.9998525, -0.0016085611, -0.00956479, 0.0017723163, 0.9999527, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=254551302]
+transform = Transform3D(0.0005399948, -0.15470943, 0.9879599, -0.0034486232, 0.98795384, 0.1547104, -0.99999386, -0.003490643, -4.284084e-08, 1.1689126, 0.76389414, -0.020229757)
+
+[node name="MainMenu" parent="Camera3D" unique_id=272412618 instance=ExtResource("3_mtw3r")]
 
 [node name="SM_Woods_01" parent="." unique_id=1892124673 instance=ExtResource("1_qmj55")]
 transform = Transform3D(0.999808, 0.017101392, -0.009564789, -0.01708521, 0.9998525, 0.0017723178, 0.009593688, -0.0016085589, 0.9999527, -0.30615452, -0.50067765, 1.0750126)
@@ -16,3 +23,6 @@ transform = Transform3D(-0.017101444, 0.999808, -0.009564785, -0.9998525, -0.017
 
 [node name="SM_Woods_04" parent="." unique_id=1588967663 instance=ExtResource("1_qmj55")]
 transform = Transform3D(-0.017101444, 0.999808, -0.009564785, -0.9998525, -0.01708524, 0.0017723149, 0.00160856, 0.009593689, 0.9999526, -1.6077209, 0.7051827, -0.9639715)
+
+[node name="Lightbulb" parent="." unique_id=2006038413 instance=ExtResource("2_a8yxb")]
+transform = Transform3D(0.99133176, -0.13121855, -0.006551693, 0.13041633, 0.9767864, 0.16994181, -0.015899904, -0.16932318, 0.9854321, -0.3983892, 0.02772861, -0.7440297)
