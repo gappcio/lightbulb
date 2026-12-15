@@ -49,6 +49,16 @@
 [ext_resource type="PackedScene" uid="uid://cm6dq82uaq5eu" path="res://Assets/Asset_pack/Prefabs/SM_PLYWOOD_SHEET_03.prefab.scn" id="46_ndwck"]
 [ext_resource type="PackedScene" uid="uid://btxct24733osf" path="res://Assets/Asset_pack/Prefabs/SM_TROLLEY_WITH_GAS_CYLINDERS.prefab.scn" id="48_2odmo"]
 [ext_resource type="PackedScene" uid="uid://bbumrnyem0ud0" path="res://Assets/Asset_pack/Prefabs/SM_THERMITE_MIXTURE.prefab.scn" id="49_cjqe7"]
+[ext_resource type="PackedScene" uid="uid://bv2x5qpqi7cef" path="res://Assets/Asset_pack/Prefabs/SM_Barrel_Closed_01_A.prefab.scn" id="50_7gbcp"]
+[ext_resource type="PackedScene" uid="uid://cqf64fflqoyq2" path="res://Assets/Asset_pack/Prefabs/SM_Canister_01.prefab.scn" id="51_mvr34"]
+[ext_resource type="PackedScene" uid="uid://dxxepkjceqcf5" path="res://Assets/Asset_pack/Prefabs/SM_Can_opener.prefab.scn" id="52_gsb8t"]
+[ext_resource type="PackedScene" uid="uid://c3ukjm36nxe8g" path="res://Assets/Asset_pack/Prefabs/SM_CAPACITORS.prefab.scn" id="53_beukb"]
+[ext_resource type="PackedScene" uid="uid://bpgwd044syxl0" path="res://Assets/Asset_pack/Prefabs/SM_CHLOROC.prefab.scn" id="54_wb1bp"]
+[ext_resource type="PackedScene" uid="uid://v1riyc04ij2h" path="res://Assets/Asset_pack/Prefabs/SM_ELECTRIC_DRILL.prefab.scn" id="55_g1h4m"]
+[ext_resource type="PackedScene" uid="uid://pxwmmayl3r10" path="res://Assets/Asset_pack/Prefabs/SM_FUEL_OIL.prefab.scn" id="56_fcyia"]
+[ext_resource type="PackedScene" uid="uid://buyl083pjhaxf" path="res://Assets/Asset_pack/Prefabs/SM_Claw_Hammer.prefab.scn" id="57_nkf5y"]
+[ext_resource type="PackedScene" uid="uid://b8eca544qs0ru" path="res://Assets/Asset_pack/Prefabs/SM_Crowbar.prefab.scn" id="58_gjl0w"]
+[ext_resource type="PackedScene" uid="uid://dxgnf8aci0k17" path="res://Assets/Asset_pack/Prefabs/oprawka_lightbulb.tscn" id="59_7gbcp"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sa2nb"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -247,7 +257,7 @@ shape = SubResource("ConcavePolygonShape3D_c4ng7")
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 1.5895145, 0.64400387, -2.722927)
 
 [node name="SM_GAS_CYLINDER_01" parent="Walls" unique_id=725461797 instance=ExtResource("11_bsd4e")]
-transform = Transform3D(2.8390422, 4.1158032, 0, -4.1158032, 2.8390422, 0, 0, 0, 4.9999995, -1.6761466, 0.9988132, -0.64656436)
+transform = Transform3D(-2.7011983, 4.207557, -4.032469e-07, 4.207557, 2.7011983, 1.6870261e-07, 3.5981498e-07, -2.4819693e-07, -4.9999995, -1.6761466, 1.3210568, -0.64656436)
 
 [node name="SM_BRICK" parent="Walls" unique_id=1245503180 instance=ExtResource("12_8raup")]
 transform = Transform3D(0.77270937, 0, -9.970102, 0, 10, 0, 9.970102, 0, 0.77270937, -7.120398, 1.1098781, -1.4501233)
@@ -401,7 +411,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.009846, 18.78411, 35.61711
 script = ExtResource("31_fskye")
 body = NodePath("StaticBody3D")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Walls/Fan" unique_id=1878333208]
+[node name="StaticBody3D" type="AnimatableBody3D" parent="Walls/Fan" unique_id=2036570532]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.66714096, 0, 2.1247482)
 collision_layer = 2
 script = ExtResource("1_te44k")
@@ -511,11 +521,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.39414, 6.6679587, 6.991249
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.1023, 9.175764, 12.798264)
 
 [node name="Checkpoint5" parent="CheckpointGroup" unique_id=1154075004 instance=ExtResource("3_dnr7e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.473244, 18.857395, 44.652126)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.982418, 20.414387, 37.727497)
+active = true
 
 [node name="Checkpoint6" parent="CheckpointGroup" unique_id=863949605 instance=ExtResource("3_dnr7e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.55355, 18.857395, 33.163414)
-active = true
 
 [node name="Kill Area" type="Area3D" parent="." unique_id=1212016566]
 transform = Transform3D(0.9996326, 0.023761753, -0.013038693, -0.023846354, 0.9996953, -0.0063718865, 0.012883313, 0.006680471, 0.9998947, -21.36152, 0.495862, 0)
@@ -601,15 +611,48 @@ transform = Transform3D(9.003524, 0, -4.3516164, 0, 10, 0, 4.3516164, 0, 9.00352
 transform = Transform3D(-10.207319, 5.1036596, -0.03302991, -10.207771, -5.1038857, 0, -0.096088216, 0.048044108, 3.5087218, 16.862793, 9.914005, 33.8336)
 
 [node name="SM_Cardboard_Box_03_Closed" parent="." unique_id=1745012008 instance=ExtResource("33_hxu23")]
-transform = Transform3D(-4.371139e-07, 0, -10, 0, 11.511854, 0, 10, 0, -4.371139e-07, 12.416199, 0.0008677136, 33.69044)
+transform = Transform3D(-4.371139e-07, 0, -10, 0, 11.511854, 0, 10, 0, -4.371139e-07, 12.368655, 0.0008677136, 33.69044)
 
 [node name="SM_Metal_Table" parent="." unique_id=1062017863 instance=ExtResource("38_u0gjk")]
-transform = Transform3D(2.5881898, 0, 9.659258, 0, 9.999999, 0, -9.659258, 0, 2.5881898, -3.8436966, 0.0018907785, 32.21633)
+transform = Transform3D(2.5881898, 0, 9.659258, 0, 9.999999, 0, -9.659258, 0, 2.5881898, -2.2837238, 0.0018907785, 32.21633)
 
 [node name="SM_TROLLEY_WITH_GAS_CYLINDERS" parent="." unique_id=29071334 instance=ExtResource("48_2odmo")]
 transform = Transform3D(-2.0705528, 0, 7.7274065, 0, 8, 0, -7.7274065, 0, -2.0705528, 35.5353, 0.0138976, 22.958855)
 
 [node name="SM_THERMITE_MIXTURE" parent="." unique_id=741231514 instance=ExtResource("49_cjqe7")]
-transform = Transform3D(8.848124, 0, 4.6594734, 0, 9.999999, 0, -4.6594734, 0, 8.848124, 4.977768, 4.0816603, 35.77008)
+transform = Transform3D(8.848124, 0, 4.6594734, 0, 9.999999, 0, -4.6594734, 0, 8.848124, 4.215705, 4.0816603, 35.77008)
+
+[node name="SM_Barrel_Closed_01_A" parent="." unique_id=1477476489 instance=ExtResource("50_7gbcp")]
+transform = Transform3D(7, 0, 0, 0, 7, 0, 0, 0, 7, 3.1691332, 9.802823e-07, 39.08254)
+
+[node name="SM_Canister_01" parent="." unique_id=981005595 instance=ExtResource("51_mvr34")]
+transform = Transform3D(3.7990654, 0, 9.250248, 0, 9.999999, 0, -9.250248, 0, 3.7990654, 4.5927343, 0.057293415, 31.381891)
+
+[node name="SM_Can_opener" parent="." unique_id=2090754925 instance=ExtResource("52_gsb8t")]
+transform = Transform3D(9.717267, 2.3610835, -1.0320625e-07, 0, -4.3711393e-07, -10, -2.3610835, 9.717267, -4.2475529e-07, -0.8951824, 8.520104, 38.649612)
+
+[node name="SM_CAPACITORS" parent="." unique_id=1088145535 instance=ExtResource("53_beukb")]
+transform = Transform3D(7.473541, 0, -6.6442595, 0, 10, 0, 6.6442595, 0, 7.473541, -1.1716766, 8.516128, 37.32495)
+
+[node name="SM_CHLOROC" parent="." unique_id=835981203 instance=ExtResource("54_wb1bp")]
+transform = Transform3D(-5.0000005, 0, 8.660254, 0, 10, 0, -8.660254, 0, -5.0000005, -1.9187418, 8.707607, 38.40694)
+
+[node name="SM_ELECTRIC_DRILL" parent="." unique_id=1737055439 instance=ExtResource("55_g1h4m")]
+transform = Transform3D(4.9999995, -1.5142072e-06, 8.6602545, 0, 10, 1.7484557e-06, -8.6602545, -8.742278e-07, 4.9999995, -3.263575, 9.429243, 37.963688)
+
+[node name="SM_FUEL_OIL" parent="." unique_id=2089875742 instance=ExtResource("56_fcyia")]
+transform = Transform3D(-5.529646, 0, 8.3320465, 0, 10, 0, -8.3320465, 0, -5.529646, -3.9679084, 8.60499, 36.193943)
+
+[node name="SM_Cardboard_Box_01_Closed2" parent="." unique_id=982017064 instance=ExtResource("17_c4ng7")]
+transform = Transform3D(-7.071068, 0, -7.071068, 0, 10, 0, 7.071068, 0, -7.071068, -2.7609487, 8.326371, 27.585848)
+
+[node name="SM_Claw_Hammer" parent="." unique_id=1479781560 instance=ExtResource("57_nkf5y")]
+transform = Transform3D(6.7576027, -0.9974278, 7.30342, 0, 9.908028, 1.353139, -7.371215, -0.9143976, 6.6954513, -1.8011866, 9.107198, 29.434973)
+
+[node name="SM_Crowbar" parent="." unique_id=855014178 instance=ExtResource("58_gjl0w")]
+transform = Transform3D(9.659258, 2.5881906, -1.1313341e-07, 0, -4.3711393e-07, -10, -2.5881906, 9.659258, -4.222196e-07, 1.0006092, 8.624631, 29.250893)
+
+[node name="Oprawka_Lightbulb" parent="." unique_id=1591604464 instance=ExtResource("59_7gbcp")]
+transform = Transform3D(1.9999999, 0, -3.4641018, 0, 4, 0, 3.4641018, 0, 1.9999999, 1.6261375, 9.463556, 31.460857)
 
 [connection signal="body_entered" from="Kill Area" to="Kill Area" method="_on_body_entered"]

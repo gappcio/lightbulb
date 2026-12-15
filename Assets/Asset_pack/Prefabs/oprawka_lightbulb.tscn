@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dxgnf8aci0k17"]
+
+[ext_resource type="PackedScene" uid="uid://ba8lp1bc0lm2h" path="res://Assets/Objects/Player/Oprawka_Lightbulb.fbx" id="1_fwkqv"]
+[ext_resource type="Material" uid="uid://dsb55bspqydd8" path="res://Assets/Asset_pack/Materials/Ground_1.material" id="2_rktxj"]
+
+[node name="Oprawka_Lightbulb" unique_id=1591604464 instance=ExtResource("1_fwkqv")]
+
+[node name="Cylinder_002" parent="." index="0" unique_id=1305673876]
+transform = Transform3D(-0.1, 1.509958e-08, 0, -1.509958e-08, -0.1, 0, 0, 0, 0.1, 0, 0, 0)
+material_override = ExtResource("2_rktxj")
