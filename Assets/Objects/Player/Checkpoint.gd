@@ -3,6 +3,7 @@ class_name Checkpoint
 
 
 #@export var checkpoint_id: int
+@export var Audiomanager: AudioManager
 @export var active: bool = false:
 	get:
 		return active
@@ -20,6 +21,7 @@ class_name Checkpoint
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body is Player:
+		Audiomanager.play_sfx("checkpoint")
 		for _checkpoint in GLOBAL.game.current_level.checkpoint_list:
 			_checkpoint.active = false
 		active = true

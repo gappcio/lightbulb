@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dsrdn4l24lr6a" path="res://Assets/Common/Camera/Camera.tscn" id="2_sobfh"]
 [ext_resource type="PackedScene" uid="uid://c3hi3l433petk" path="res://Assets/Models/Lightbulb/Lightbulb.glb" id="2_u2wvo"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_u2wvo"]
+[ext_resource type="Script" uid="uid://bls1x7n5iu4sv" path="res://Assets/Audio/AudioManager.gd" id="6_sc0tq"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_sc0tq"]
 friction = 0.84
@@ -39,7 +40,7 @@ height = 1.25
 [sub_resource type="Resource" id="Resource_sc0tq"]
 script = ExtResource("3_u2wvo")
 
-[node name="Bulb" type="RigidBody3D" unique_id=354497070]
+[node name="Bulb" type="RigidBody3D" unique_id=354497070 node_paths=PackedStringArray("_AudioManager")]
 collision_mask = 10
 mass = 4.0
 physics_material_override = SubResource("PhysicsMaterial_sc0tq")
@@ -53,6 +54,9 @@ max_contacts_reported = 16
 linear_damp = 0.16
 angular_damp = 0.11
 script = ExtResource("1_uro77")
+_AudioManager = NodePath("AudioManager")
+health = 40.0
+max_health = 40.0
 max_roll_speed = 9.0
 jump_strength = 37.0
 collision_damage_threshold = 30.0
@@ -123,3 +127,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.070610404, 0)
 
 [node name="MarkerMassCenter" type="Marker3D" parent="." unique_id=237828527]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1655494, 0)
+
+[node name="AudioManager" type="Node" parent="." unique_id=1777369863]
+script = ExtResource("6_sc0tq")
+metadata/_custom_type_script = "uid://bls1x7n5iu4sv"

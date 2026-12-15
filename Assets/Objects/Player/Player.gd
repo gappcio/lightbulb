@@ -1,7 +1,7 @@
 extends RigidBody3D
 class_name Player
 
-
+@export var _AudioManager: AudioManager
 @export_group("Health")
 @export var health: float = 100.0
 @export var max_health: float = 100.0
