@@ -21,8 +21,8 @@ func _on_button_exit_game_pressed() -> void:
 
 
 func _on_button_load_checkpoint_pressed() -> void:
-	GLOBAL.game.load_last_checkpoint()
 	unpause()
+	GLOBAL.game.load_last_checkpoint()
 
 
 func pause() -> void:

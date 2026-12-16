@@ -12,6 +12,7 @@ class_name Player
 @export var tip_torque: float = 4.0 * 9.8 * 0.798 * 1.5
 @export var max_roll_speed: float = 8.0
 @export var jump_strength: float = 30.0
+@export_range(0.1, 1.0, 0.01) var air_control: float = 0.75
 
 @export_group("Damage")
 @export var collision_damage_threshold: float = 20.0
@@ -45,6 +46,8 @@ var death_timer_max: float = 2.0
 
 var jump_buffer: float = 0.0
 var jump_buffer_max: float = 0.3
+
+var new_position: Variant = null
 
 enum BULB_CONDITION {
 	normal,
@@ -133,29 +136,6 @@ func _physics_process(delta: float) -> void:
 	if jump_buffer > 0.0 and is_on_floor():
 		apply_impulse(Vector3.UP * jump_strength)
 		jump_buffer = 0.0
-	
-	#print(global_basis.y.normalized())
-	
-	#input = input.rotated(Vector3.UP, phantom_camera_3d.get_third_person_rotation().y)
-	#
-	#
-	#
-	#if input.x != 0.0:
-		#apply_central_force(input * acceleration * mass)
-	#
-	#var horizontal_velocity = Vector3(linear_velocity.x, 0, linear_velocity.z)
-	#
-	#if horizontal_velocity.length() > max_speed:
-		#horizontal_velocity = horizontal_velocity.normalized() * max_speed
-		#linear_velocity.x = horizontal_velocity.x
-		#linear_velocity.z = horizontal_velocity.z
-	#
-	#
-	#if Input.is_action_just_pressed("special") and not dead:
-		#die()
-	#
-	#if key_jump and is_on_floor():
-		#apply_impulse(Vector3(0.0, 20.0, 0.0))
 
 
 func get_move_direction(input: Vector3) -> Vector3:
@@ -169,9 +149,16 @@ func get_move_direction(input: Vector3) -> Vector3:
 
 
 func _integrate_forces(_state: PhysicsDirectBodyState3D) -> void:
+	
+	if new_position != null and state:
+		state.transform.origin = new_position
+		linear_velocity = Vector3.ZERO
+		new_position = null
+	
 	state = _state
 	
 	_state.angular_velocity = _state.angular_velocity.limit_length(max_roll_speed)
+	
 	
 	if collision_damage_timer > 0.0:
 		collision_damage_timer -= _state.step
@@ -196,6 +183,10 @@ func _integrate_forces(_state: PhysicsDirectBodyState3D) -> void:
 			damage_multiplier = 3.0
 		take_damage(damage * damage_multiplier)
 		collision_damage_timer = collision_damage_cooldown
+
+
+func load_checkpoint_position(checkpoint_position: Vector3) -> void:
+	new_position = checkpoint_position
 
 
 func is_on_floor() -> bool:
@@ -244,18 +235,21 @@ func take_damage(damage: float) -> void:
 
 
 func apply_rolling(input: Vector3) -> void:
-	if input == Vector3.ZERO or not is_on_floor():
+	if input == Vector3.ZERO:
 		return
-		
+	
+	var in_air: float = float(not is_on_floor())
+	var _air_control: float = air_control if in_air else 1.0
+	
 	var move_dir := get_move_direction(input)
 	if move_dir == Vector3.ZERO:
 		return
-		
+	
 	var long_axis := global_basis.y.normalized()
 	var torque := Vector3.UP.cross(move_dir)
 	
 	var roll_part := long_axis * torque.dot(long_axis)
 	var tip_part := torque - roll_part
 	
-	apply_torque(roll_part * roll_torque + tip_part * tip_torque)
-	apply_central_force(move_dir * push_force)
+	apply_torque(roll_part * roll_torque + tip_part * tip_torque * _air_control)
+	apply_central_force(move_dir * push_force * _air_control)

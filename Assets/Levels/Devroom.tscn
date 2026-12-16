@@ -100,12 +100,6 @@ data = PackedVector3Array(-20.3654, 11.235399, 0.3638, 20.3654, 11.235399, 0.363
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_fskye"]
 data = PackedVector3Array(-20.3654, 11.235399, 0.3638, 20.3654, 11.235399, 0.3638, -20.3654, -11.235399, 0.3638, 20.3654, 11.235399, 0.3638, 20.3654, -11.235399, 0.3638, -20.3654, -11.235399, 0.3638, 20.3654, 11.235399, -0.3638, -20.3654, 11.235399, -0.3638, 20.3654, -11.235399, -0.3638, -20.3654, 11.235399, -0.3638, -20.3654, -11.235399, -0.3638, 20.3654, -11.235399, -0.3638, 20.3654, 11.235399, 0.3638, 20.3654, 11.235399, -0.3638, 20.3654, -11.235399, 0.3638, 20.3654, 11.235399, -0.3638, 20.3654, -11.235399, -0.3638, 20.3654, -11.235399, 0.3638, -20.3654, 11.235399, -0.3638, -20.3654, 11.235399, 0.3638, -20.3654, -11.235399, -0.3638, -20.3654, 11.235399, 0.3638, -20.3654, -11.235399, 0.3638, -20.3654, -11.235399, -0.3638, 20.3654, 11.235399, 0.3638, -20.3654, 11.235399, 0.3638, 20.3654, 11.235399, -0.3638, -20.3654, 11.235399, 0.3638, -20.3654, 11.235399, -0.3638, 20.3654, 11.235399, -0.3638, -20.3654, -11.235399, 0.3638, 20.3654, -11.235399, 0.3638, -20.3654, -11.235399, -0.3638, 20.3654, -11.235399, 0.3638, 20.3654, -11.235399, -0.3638, -20.3654, -11.235399, -0.3638)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_fskye"]
-size = Vector3(1.4946289, 1, 7.897827)
-
-[sub_resource type="BoxMesh" id="BoxMesh_c68gp"]
-size = Vector3(1.5108032, 1, 7.9697266)
-
 [sub_resource type="BoxMesh" id="BoxMesh_uyru2"]
 size = Vector3(52.55893, 22.470825, 0.72753906)
 
@@ -127,6 +121,9 @@ size = Vector3(11.273766, 23.531433, 0.72753906)
 [sub_resource type="BoxShape3D" id="BoxShape3D_kxpv3"]
 size = Vector3(15.794403, 1, 100.722916)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_2odmo"]
+size = Vector3(29.522324, 1.4165039, 14.382723)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_6jftn"]
 size = Vector3(82.20657, 1, 5.646761)
 
@@ -142,6 +139,12 @@ bottom_radius = 0.6748047
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_56pq6"]
 radius = 0.6723633
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fskye"]
+size = Vector3(1.4946289, 1, 7.897827)
+
+[sub_resource type="BoxMesh" id="BoxMesh_c68gp"]
+size = Vector3(1.5108032, 1, 7.9697266)
 
 [node name="Devroom" type="Node3D" unique_id=1131316022]
 script = ExtResource("1_dnr7e")
@@ -396,24 +399,6 @@ transform = Transform3D(-1.805197, 0, -9.835716, 0, 9.999998, 0, 9.835716, 0, -1
 [node name="SM_CARGO2" parent="Walls" unique_id=290374669 instance=ExtResource("28_tgr38")]
 transform = Transform3D(0.34988272, 0, -9.993877, 0, 9.999999, 0, 9.993877, 0, 0.34988272, 63.048073, 0.011360168, 40.14816)
 
-[node name="Fan" type="Node3D" parent="Walls" unique_id=75244934 node_paths=PackedStringArray("body")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.009846, 18.78411, 35.61711)
-script = ExtResource("31_fskye")
-body = NodePath("StaticBody3D")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Walls/Fan" unique_id=1878333208]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.66714096, 0, 2.1247482)
-collision_layer = 2
-script = ExtResource("1_te44k")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Fan/StaticBody3D" unique_id=690290681]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24731445, 0, -0.022277832)
-shape = SubResource("BoxShape3D_fskye")
-
-[node name="MeshInstance3D8" type="MeshInstance3D" parent="Walls/Fan/StaticBody3D" unique_id=1442976707]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2554016, 0, 0)
-mesh = SubResource("BoxMesh_c68gp")
-
 [node name="MeshInstance3D8" type="MeshInstance3D" parent="Walls" unique_id=559342416]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.796722, 0, 69.644104)
 layers = 3
@@ -502,7 +487,7 @@ transform = Transform3D(-5.0000005, 0, -8.660254, 0, 9.8265295, 0, 8.660254, 0, 
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.985271, 1.6390822, 3.6112642)
 
 [node name="Checkpoint2" parent="CheckpointGroup" unique_id=827987305 instance=ExtResource("3_dnr7e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.508759, 9.809077, 2.1746423)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.508759, 10.263804, 2.1746423)
 
 [node name="Checkpoint3" parent="CheckpointGroup" unique_id=168349746 instance=ExtResource("3_dnr7e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.39414, 6.6679587, 6.9912496)
@@ -511,20 +496,25 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.39414, 6.6679587, 6.991249
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.1023, 9.175764, 12.798264)
 
 [node name="Checkpoint5" parent="CheckpointGroup" unique_id=1154075004 instance=ExtResource("3_dnr7e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.473244, 18.857395, 44.652126)
+transform = Transform3D(0.95439005, 0, -0.29856262, 0, 1, 0, 0.29856262, 0, 0.95439005, 58.751003, 20.435595, 39.50669)
+active = true
 
 [node name="Checkpoint6" parent="CheckpointGroup" unique_id=863949605 instance=ExtResource("3_dnr7e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.55355, 18.857395, 33.163414)
-active = true
 
 [node name="Kill Area" type="Area3D" parent="." unique_id=1212016566]
-transform = Transform3D(0.9996326, 0.023761753, -0.013038693, -0.023846354, 0.9996953, -0.0063718865, 0.012883313, 0.006680471, 0.9998947, -21.36152, 0.495862, 0)
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -21.362, -1.95, 0)
 collision_layer = 2
 script = ExtResource("24_kxpv3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Kill Area" unique_id=270025629]
 transform = Transform3D(1, 1.2296368e-09, 0, 1.2296368e-09, 1.0000001, 4.656613e-10, 0, -4.656613e-10, 1, -2.21, 1.5, 45.295)
 shape = SubResource("BoxShape3D_kxpv3")
+debug_color = Color(0.9807982, 0, 0.3806079, 0.41960785)
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="Kill Area" unique_id=1084982776]
+transform = Transform3D(0.9999866, 1.2296119e-09, 0, 1.2296368e-09, 1.0000001, 4.656613e-10, 0, -4.6565504e-10, 0.9999866, 18.754362, 1.708252, 12.385247)
+shape = SubResource("BoxShape3D_2odmo")
 debug_color = Color(0.9807982, 0, 0.3806079, 0.41960785)
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Kill Area" unique_id=612120620]
@@ -611,5 +601,23 @@ transform = Transform3D(-2.0705528, 0, 7.7274065, 0, 8, 0, -7.7274065, 0, -2.070
 
 [node name="SM_THERMITE_MIXTURE" parent="." unique_id=741231514 instance=ExtResource("49_cjqe7")]
 transform = Transform3D(8.848124, 0, 4.6594734, 0, 9.999999, 0, -4.6594734, 0, 8.848124, 6.876748, 4.0816603, 32.52778)
+
+[node name="Fan" type="Node3D" parent="." unique_id=1783222065 node_paths=PackedStringArray("body")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.009846, 18.78411, 35.61711)
+script = ExtResource("31_fskye")
+body = NodePath("StaticBody3D")
+
+[node name="StaticBody3D" type="AnimatableBody3D" parent="Fan" unique_id=918628235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.66714096, 0, 2.1247482)
+collision_layer = 2
+script = ExtResource("1_te44k")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fan/StaticBody3D" unique_id=1845240037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24731445, 0, -0.022277832)
+shape = SubResource("BoxShape3D_fskye")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Fan/StaticBody3D" unique_id=1689706236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2554016, 0, 0)
+mesh = SubResource("BoxMesh_c68gp")
 
 [connection signal="body_entered" from="Kill Area" to="Kill Area" method="_on_body_entered"]
