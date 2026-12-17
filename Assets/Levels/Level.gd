@@ -22,11 +22,12 @@ func _ready() -> void:
 			player_container = get_tree().get_first_node_in_group("player_container")
 			player_container.call_deferred("add_child", player)
 			await player.tree_entered
-			player.global_position = checkpoint.global_position
+			player.load_checkpoint_position(checkpoint.global_position)
 
 
 func load_last_checkpoint() -> void:
 	for checkpoint in checkpoint_list:
 		if checkpoint.active:
-			var player = get_tree().get_first_node_in_group("player_container").get_child(0)
-			player.global_position = checkpoint.global_position
+			var player: Player = get_tree().get_first_node_in_group("player_container").get_child(0)
+			player.load_checkpoint_position(checkpoint.global_position)
+			return
