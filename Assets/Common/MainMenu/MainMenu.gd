@@ -7,7 +7,7 @@ const BASE_WINDOW_SIZE: Vector2i = Vector2i(1920, 1080)
 
 
 func _ready() -> void:
-	_Audio_manager.play_sfx("Menu")
+	_Audio_manager.play_sfx("Men")
 	get_window().size = BASE_WINDOW_SIZE * 0.5
 	get_window().move_to_center()
 
