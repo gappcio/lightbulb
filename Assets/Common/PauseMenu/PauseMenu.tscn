@@ -26,21 +26,6 @@ grow_horizontal = 2
 theme_override_font_sizes/font_size = 123
 text = "PAUSED"
 
-[node name="TimerLabel" type="Label" parent="PauseMenuControl" unique_id=1851193960]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = 1464.88
-offset_top = 64.0
-offset_right = 1856.88
-offset_bottom = 119.0
-grow_horizontal = 0
-theme_override_font_sizes/font_size = 40
-text = "<time>"
-horizontal_alignment = 2
-vertical_alignment = 1
-
 [node name="VBoxContainer" type="VBoxContainer" parent="PauseMenuControl" unique_id=1729432972]
 custom_maximum_size = Vector2(512, -1)
 layout_mode = 0

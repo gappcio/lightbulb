@@ -71,7 +71,7 @@ _AudioManager = NodePath("AudioManager")
 health = 40.0
 max_health = 40.0
 max_roll_speed = 9.0
-jump_strength = 37.0
+air_control = 0.4
 collision_damage_threshold = 30.0
 jumping_angle_threshold = 0.25
 

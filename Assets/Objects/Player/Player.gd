@@ -126,8 +126,8 @@ func _physics_process(delta: float) -> void:
 		apply_rolling(input)
 	
 	if Input.is_action_just_pressed("jump"):
-		var jump_sounds = ["jump1","jump2","jump3","jump4"]
-		_AudioManager.play_sfx(jump_sounds.pick_random())
+		
+		
 		jump_buffer = jump_buffer_max
 	else:
 		if jump_buffer <= 0.0:
@@ -136,6 +136,8 @@ func _physics_process(delta: float) -> void:
 			jump_buffer -= delta
 	
 	if jump_buffer > 0.0 and is_on_floor():
+		var jump_sounds = ["jump1","jump2","jump3","jump4"]
+		_AudioManager.play_sfx(jump_sounds.pick_random())
 		apply_impulse(Vector3.UP * jump_strength)
 		jump_buffer = 0.0
 
