@@ -464,7 +464,7 @@ transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 21.888294, 17.984959, 32.9240
 transform = Transform3D(-3, 0, -2.6226832e-07, 0, 3, 0, 2.6226832e-07, 0, -3, 23.297396, 18.032337, 32.321396)
 
 [node name="SM_Cardboard_Box_03_Closed2" parent="Walls" unique_id=143307708 instance=ExtResource("33_hxu23")]
-transform = Transform3D(-5.0000005, 0, -8.660254, 0, 9.8265295, 0, 8.660254, 0, -5.0000005, 5.9816027, 0.00086819043, 34.246395)
+transform = Transform3D(-2.5881896, 0, -9.659258, 0, 9.82653, 0, 9.659258, 0, -2.5881896, -4.329131, 0.00086832047, 33.51976)
 
 [node name="SM_BRICK4" parent="Walls" unique_id=503382126 instance=ExtResource("12_8raup")]
 transform = Transform3D(-8.843295, -7.7310546e-07, 4.668634, 8.7422785e-07, -10, 0, 4.6686335, 4.0814493e-07, 8.843296, 64.050064, 9.631798, 13.041119)
@@ -598,17 +598,20 @@ layers = 2
 material_override = SubResource("StandardMaterial3D_nkf5y")
 mesh = SubResource("BoxMesh_uyru2")
 
-[node name="SM_CEMENT_01" parent="Walls" unique_id=1573184557 instance=ExtResource("35_gsb8t")]
-transform = Transform3D(-0.43309623, 9.990613, 0.009738889, 0.12705334, -0.004239534, 9.999191, 9.989811, 0.43318427, -0.12675042, -0.14060318, 12.380816, 7.326247)
+[node name="MeshInstance3D33" type="MeshInstance3D" parent="Walls" unique_id=1318101960]
+transform = Transform3D(1, 0, 0, 0, 1.0961411, 0, 0, 0, 1, 0.090792656, 10.735413, 22.807804)
+layers = 2
+material_override = SubResource("StandardMaterial3D_nkf5y")
+mesh = SubResource("BoxMesh_uyru2")
 
-[node name="SM_CEMENT_02" parent="Walls" unique_id=1703086097 instance=ExtResource("35_gsb8t")]
-transform = Transform3D(0.5903325, 9.982558, -0.0032685734, 0.12705329, -0.004239533, 9.999189, 9.981752, -0.5903268, -0.12708198, -9.339699, 12.380816, 7.780323)
+[node name="MeshInstance3D34" type="MeshInstance3D" parent="Walls" unique_id=1616257125]
+transform = Transform3D(1, 0, 0, 0, 1.0961411, 0, 0, 0, 1, -21.844763, 10.735413, 22.807804)
+layers = 2
+material_override = SubResource("StandardMaterial3D_nkf5y")
+mesh = SubResource("BoxMesh_uyru2")
 
-[node name="SM_CEMENT_03" parent="Walls" unique_id=820293374 instance=ExtResource("35_gsb8t")]
-transform = Transform3D(-9.981751, 0.5903263, 0.12708196, 0.12705328, -0.0042395326, 9.999188, 0.59033203, 9.982557, -0.0032685674, -12.594307, 12.380816, 6.037592)
-
-[node name="SM_CEMENT_04" parent="Walls" unique_id=614011052 instance=ExtResource("35_gsb8t")]
-transform = Transform3D(0.5681457, 9.894151, -1.3352666, 0.20456116, 1.3256099, 9.909635, 9.9817505, -0.5903267, -0.12708196, 1.7184405, 12.380816, 13.64957)
+[node name="SM_Cardboard_Box_03_Closed3" parent="Walls" unique_id=1316575160 instance=ExtResource("33_hxu23")]
+transform = Transform3D(4.5892086, 0, -8.884771, 0, 9.8265295, 0, 8.884771, 0, 4.5892086, 3.9461927, 0.00086832047, 33.426743)
 
 [node name="CheckpointGroup" parent="." unique_id=262829661 instance=ExtResource("2_2xgqf")]
 
@@ -702,43 +705,43 @@ transform = Transform3D(-10.207319, 5.1036596, -0.03302991, -10.207771, -5.10388
 transform = Transform3D(-4.371139e-07, 0, -10, 0, 11.511854, 0, 10, 0, -4.371139e-07, 12.368655, 0.0008677136, 33.69044)
 
 [node name="SM_Metal_Table" parent="." unique_id=1062017863 instance=ExtResource("38_u0gjk")]
-transform = Transform3D(2.5881898, 0, 9.659258, 0, 9.999999, 0, -9.659258, 0, 2.5881898, -2.2837238, 0.0018907785, 32.21633)
+transform = Transform3D(-1.3907882e-06, 0, 10, 0, 10, 0, -10, 0, -1.3907882e-06, -12.838241, 0.0018906593, 33.69809)
 
 [node name="SM_THERMITE_MIXTURE" parent="." unique_id=741231514 instance=ExtResource("49_cjqe7")]
-transform = Transform3D(8.848124, 0, 4.6594734, 0, 9.999999, 0, -4.6594734, 0, 8.848124, 4.215705, 4.0816603, 35.77008)
+transform = Transform3D(7.34067, 0, 6.7907686, 0, 10, 0, -6.7907686, 0, 7.34067, -5.640498, 4.0816603, 35.44857)
 
 [node name="SM_Barrel_Closed_01_A" parent="." unique_id=1477476489 instance=ExtResource("50_7gbcp")]
-transform = Transform3D(7, 0, 0, 0, 7, 0, 0, 0, 7, 3.1691332, 9.802823e-07, 39.08254)
+transform = Transform3D(6.761481, 0, 1.8117337, 0, 7, 0, -1.8117337, 0, 6.761481, -5.7940817, 9.536743e-07, 38.919037)
 
 [node name="SM_Canister_01" parent="." unique_id=981005595 instance=ExtResource("51_mvr34")]
-transform = Transform3D(3.7990654, 0, 9.250248, 0, 9.999999, 0, -9.250248, 0, 3.7990654, 4.5927343, 0.057293415, 31.381891)
+transform = Transform3D(1.2754741, 0, 9.9183235, 0, 10, 0, -9.9183235, 0, 1.2754741, -6.4120626, 0.057293415, 31.112326)
 
 [node name="SM_Can_opener" parent="." unique_id=2090754925 instance=ExtResource("52_gsb8t")]
-transform = Transform3D(9.717267, 2.3610835, -1.0320625e-07, 0, -4.3711393e-07, -10, -2.3610835, 9.717267, -4.2475529e-07, -0.8951824, 8.520104, 38.793327)
+transform = Transform3D(8.775067, 4.7956467, -2.0962443e-07, -2.5668224e-14, -4.3711393e-07, -10, -4.7956467, 8.775067, -3.835704e-07, -9.794761, 8.520104, 39.691597)
 
 [node name="SM_CAPACITORS" parent="." unique_id=1088145535 instance=ExtResource("53_beukb")]
-transform = Transform3D(7.473541, 0, -6.6442595, 0, 10, 0, 6.6442595, 0, 7.473541, -1.1716766, 8.516128, 37.32495)
+transform = Transform3D(8.938547, 0, -4.4835663, 0, 10, 0, 4.4835663, 0, 8.938547, -10.441878, 8.516128, 38.34482)
 
 [node name="SM_CHLOROC" parent="." unique_id=835981203 instance=ExtResource("54_wb1bp")]
-transform = Transform3D(-5.0000005, 0, 8.660254, 0, 10, 0, -8.660254, 0, -5.0000005, -1.9187418, 8.707607, 38.40694)
+transform = Transform3D(-7.0710697, 0, 7.071066, 0, 10, 0, -7.071066, 0, -7.0710697, -10.883449, 8.707607, 39.583298)
 
 [node name="SM_ELECTRIC_DRILL" parent="." unique_id=1737055439 instance=ExtResource("55_g1h4m")]
-transform = Transform3D(4.9999995, -1.5142072e-06, 8.6602545, 0, 10, 1.7484557e-06, -8.6602545, -8.742278e-07, 4.9999995, -3.263575, 9.429243, 37.963688)
+transform = Transform3D(2.5881891, -1.6888787e-06, 9.659258, -1.6941217e-13, 10, 1.7484556e-06, -9.659258, -4.5253336e-07, 2.5881891, -12.297179, 9.429243, 39.503212)
 
 [node name="SM_FUEL_OIL" parent="." unique_id=2089875742 instance=ExtResource("56_fcyia")]
-transform = Transform3D(-5.529646, 0, 8.3320465, 0, 10, 0, -8.3320465, 0, -5.529646, -3.9679084, 8.60499, 36.193943)
+transform = Transform3D(-7.49772, 0, 6.616961, 0, 9.999999, 0, -6.616961, 0, -7.49772, -13.435557, 8.60499, 37.976067)
 
 [node name="SM_Cardboard_Box_01_Closed2" parent="." unique_id=982017064 instance=ExtResource("17_c4ng7")]
-transform = Transform3D(-7.071068, 0, -7.071068, 0, 10, 0, 7.071068, 0, -7.071068, -2.7609487, 8.326371, 27.585848)
+transform = Transform3D(-4.999999, 0, -8.660254, 0, 10, 0, 8.660254, 0, -4.999999, -14.4976635, 8.326371, 29.348902)
 
 [node name="SM_Claw_Hammer" parent="." unique_id=1479781560 instance=ExtResource("57_nkf5y")]
-transform = Transform3D(6.7576027, -0.9974278, 7.30342, 0, 9.908028, 1.353139, -7.371215, -0.9143976, 6.6954513, -1.8011866, 9.107198, 29.434973)
+transform = Transform3D(4.6195326, -1.2001048, 8.787472, 5.0348063e-08, 9.908028, 1.353139, -8.869043, -0.62508714, 4.5770445, -13.092015, 9.107198, 30.886616)
 
 [node name="SM_Crowbar" parent="." unique_id=855014178 instance=ExtResource("58_gjl0w")]
-transform = Transform3D(9.659258, 2.5881906, -1.1313341e-07, 0, -4.3711393e-07, -10, -2.5881906, 9.659258, -4.222196e-07, 1.0006092, 8.624631, 29.250893)
+transform = Transform3D(8.6602545, 5.0000014, -2.1855712e-07, -2.0154114e-14, -4.371139e-07, -10, -5.0000014, 8.6602545, -3.785517e-07, -10.433333, 8.624631, 29.983648)
 
 [node name="Oprawka_Lightbulb" parent="." unique_id=1591604464 instance=ExtResource("59_7gbcp")]
-transform = Transform3D(1.9999999, 0, -3.4641018, 0, 4, 0, 3.4641018, 0, 1.9999999, -1.355655, 9.463556, 31.460857)
+transform = Transform3D(2.8284273, 0, -2.828427, 0, 4, 0, 2.828427, 0, 2.8284273, -12.137328, 9.463556, 32.728157)
 
 [node name="SM_BOLTS" parent="." unique_id=112060025 instance=ExtResource("61_beukb")]
 transform = Transform3D(9.307801, 0, 3.6557958, 0, 10, 0, -3.6557958, 0, 9.307801, 32.879322, 17.774721, 44.354233)
