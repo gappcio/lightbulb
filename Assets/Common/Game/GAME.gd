@@ -23,13 +23,9 @@ func _process(_delta: float) -> void:
 func start_new_game() -> void:
 	# load level
 	level_start(0)
-	
 
 
 func level_start(id: int) -> void:
-	
-	
-	
 	var level_data: LevelData = level_list.get_level(id)
 	if not level_data:
 		return
@@ -51,6 +47,8 @@ func level_start(id: int) -> void:
 	is_in_game = true
 	
 	await get_tree().create_timer(0.1).timeout
+	
+	AUDIO.play_music("Music")
 	
 	spawn_dead_player()
 

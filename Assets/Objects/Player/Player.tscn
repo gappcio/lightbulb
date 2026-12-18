@@ -6,19 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://c3hi3l433petk" path="res://Assets/Models/Lightbulb/Lightbulb.glb" id="2_u2wvo"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_u2wvo"]
 [ext_resource type="Script" uid="uid://bls1x7n5iu4sv" path="res://Assets/Audio/AudioManager.gd" id="6_sc0tq"]
-[ext_resource type="Script" uid="uid://cm7cp6o6quglc" path="res://Assets/Audio/AudioEvent.gd" id="7_eftms"]
-[ext_resource type="Resource" uid="uid://dtnwh18khuu2a" path="res://Assets/Audio/Audio_Events/SFX_Event/break1.tres" id="8_rlb8a"]
-[ext_resource type="Resource" uid="uid://b25isnjlbhy5r" path="res://Assets/Audio/Audio_Events/SFX_Event/break2.tres" id="9_3qec0"]
-[ext_resource type="Resource" uid="uid://ocepsvet6hdh" path="res://Assets/Audio/Audio_Events/SFX_Event/crack1.tres" id="10_4fo8g"]
-[ext_resource type="Resource" uid="uid://jy7aisr8l2od" path="res://Assets/Audio/Audio_Events/SFX_Event/crack2.tres" id="11_q4pim"]
-[ext_resource type="Resource" uid="uid://cjtulxxloj1qg" path="res://Assets/Audio/Audio_Events/SFX_Event/jump1.tres" id="12_ilqae"]
-[ext_resource type="Resource" uid="uid://cimlrtupluv3t" path="res://Assets/Audio/Audio_Events/SFX_Event/jump2.tres" id="13_dh1h6"]
-[ext_resource type="Resource" uid="uid://b7j1pvm5mcnyj" path="res://Assets/Audio/Audio_Events/SFX_Event/respawn.tres" id="14_2thsi"]
-[ext_resource type="Resource" uid="uid://oppx02dij43p" path="res://Assets/Audio/Audio_Events/SFX_Event/jump3.tres" id="14_umehm"]
-[ext_resource type="Resource" uid="uid://bgn7mpufjh8hp" path="res://Assets/Audio/Audio_Events/SFX_Event/landing1.tres" id="15_dh1h6"]
-[ext_resource type="Resource" uid="uid://db3jdwf8lv2ww" path="res://Assets/Audio/Audio_Events/SFX_Event/jump4.tres" id="15_m3df5"]
-[ext_resource type="Resource" uid="uid://ckmf77kn67mpr" path="res://Assets/Audio/Audio_Events/SFX_Event/landing2.tres" id="16_2thsi"]
-[ext_resource type="Resource" uid="uid://drkyheok4527q" path="res://Assets/Audio/Audio_Events/SFX_Event/landing3.tres" id="17_umehm"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_sc0tq"]
 friction = 0.84
@@ -53,7 +40,7 @@ height = 1.25
 [sub_resource type="Resource" id="Resource_sc0tq"]
 script = ExtResource("3_u2wvo")
 
-[node name="Bulb" type="RigidBody3D" unique_id=354497070 node_paths=PackedStringArray("_AudioManager")]
+[node name="Bulb" type="RigidBody3D" unique_id=354497070]
 collision_mask = 10
 mass = 4.0
 physics_material_override = SubResource("PhysicsMaterial_sc0tq")
@@ -67,7 +54,6 @@ max_contacts_reported = 16
 linear_damp = 0.16
 angular_damp = 0.11
 script = ExtResource("1_uro77")
-_AudioManager = NodePath("AudioManager")
 health = 40.0
 max_health = 40.0
 max_roll_speed = 9.0
@@ -143,5 +129,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1655494, 0)
 
 [node name="AudioManager" type="Node" parent="." unique_id=1777369863]
 script = ExtResource("6_sc0tq")
-events = Array[ExtResource("7_eftms")]([ExtResource("8_rlb8a"), ExtResource("9_3qec0"), ExtResource("10_4fo8g"), ExtResource("11_q4pim"), ExtResource("12_ilqae"), ExtResource("13_dh1h6"), ExtResource("14_umehm"), ExtResource("15_m3df5"), ExtResource("14_2thsi"), ExtResource("15_dh1h6"), ExtResource("16_2thsi"), ExtResource("17_umehm")])
 metadata/_custom_type_script = "uid://bls1x7n5iu4sv"
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=740993674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53535986, 0)
+light_color = Color(1.3148605, 1.2695924, 1.0432526, 1)
+light_energy = 0.0
+light_size = 0.234
+light_specular = 1.389

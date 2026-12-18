@@ -21,8 +21,9 @@ class_name Checkpoint
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body is Player:
+		if !active:
+			AUDIO.play_sfx("checkpoint")
 		for _checkpoint in GLOBAL.game.current_level.checkpoint_list:
 			_checkpoint.active = false
-		if active == false:
-			Audiomanager.play_sfx("checkpoint")
+
 		active = true
