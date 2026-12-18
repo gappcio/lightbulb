@@ -1,14 +1,11 @@
 extends Node3D
 class_name Level
 
-@export var _AudioManager: AudioManager 
 
 var checkpoint_list: Array[Checkpoint]
 
 
 func _ready() -> void:
-	# start a level
-	_AudioManager.play_sfx("Music")
 	# save checkpoints to a list
 	var checkpoint_group_node := get_tree().get_first_node_in_group("checkpoints")
 	for node in checkpoint_group_node.get_children():

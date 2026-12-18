@@ -1,7 +1,7 @@
 extends RigidBody3D
 class_name Player
 
-@export var _AudioManager: AudioManager
+
 @export_group("Health")
 @export var health: float = 100.0
 @export var max_health: float = 100.0
@@ -22,6 +22,7 @@ class_name Player
 ## 0.0: wall, 0.5: 45 degree slope, 1.0: flat
 @export var jumping_angle_threshold: float = 0.4
 
+@onready var light: OmniLight3D = $OmniLight3D
 
 var key_left
 var key_right
@@ -137,7 +138,7 @@ func _physics_process(delta: float) -> void:
 	
 	if jump_buffer > 0.0 and is_on_floor():
 		var jump_sounds = ["jump1","jump2","jump3","jump4"]
-		_AudioManager.play_sfx(jump_sounds.pick_random())
+		AUDIO.play_sfx(jump_sounds.pick_random())
 		apply_impulse(Vector3.UP * jump_strength)
 		jump_buffer = 0.0
 
@@ -207,7 +208,7 @@ func is_on_floor() -> bool:
 
 func die() -> void:
 	var death_sounds = ["break1","break2"]
-	_AudioManager.play_sfx(death_sounds.pick_random())
+	AUDIO.play_sfx(death_sounds.pick_random())
 	UIMANAGER.show_message()
 	dead = true
 	#Engine.time_scale = 0.2
@@ -226,7 +227,7 @@ func die() -> void:
 	visible = false
 	freeze = true
 	await get_tree().create_timer(5.0).timeout
-	_AudioManager.play_sfx("respawn")
+	AUDIO.play_sfx("respawn")
 	freeze = false
 	visible = true
 	global_position = active_checkpoint.global_position
@@ -235,12 +236,13 @@ func die() -> void:
 	
 	
 	health = max_health 
+	UIMANAGER.set_health(health)
 	dead = false
 
 
 func take_damage(damage: float) -> void:
 	var Damage_sounds = ["crack1","crack2"]
-	_AudioManager.play_sfx(Damage_sounds.pick_random())
+	AUDIO.play_sfx(Damage_sounds.pick_random())
 	health -= damage
 	UIMANAGER.show_damage_overlay()
 	UIMANAGER.set_health(health)

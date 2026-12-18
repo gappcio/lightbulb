@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://p4p3d8wgsnu6"]
+
+[ext_resource type="Script" uid="uid://bls1x7n5iu4sv" path="res://Assets/Audio/AudioManager.gd" id="1_jrqis"]
+[ext_resource type="Script" uid="uid://cm7cp6o6quglc" path="res://Assets/Audio/AudioEvent.gd" id="2_0tmfn"]
+[ext_resource type="Resource" uid="uid://dtnwh18khuu2a" path="res://Assets/Audio/Audio_Events/SFX_Event/break1.tres" id="3_3704r"]
+[ext_resource type="Resource" uid="uid://b25isnjlbhy5r" path="res://Assets/Audio/Audio_Events/SFX_Event/break2.tres" id="4_3ryh0"]
+[ext_resource type="Resource" uid="uid://wdb7yqejq54d" path="res://Assets/Audio/Audio_Events/SFX_Event/checkpoint.tres" id="5_016cf"]
+[ext_resource type="Resource" uid="uid://ocepsvet6hdh" path="res://Assets/Audio/Audio_Events/SFX_Event/crack1.tres" id="6_2q6rt"]
+[ext_resource type="Resource" uid="uid://jy7aisr8l2od" path="res://Assets/Audio/Audio_Events/SFX_Event/crack2.tres" id="7_okcmh"]
+[ext_resource type="Resource" uid="uid://cjtulxxloj1qg" path="res://Assets/Audio/Audio_Events/SFX_Event/jump1.tres" id="8_laluu"]
+[ext_resource type="Resource" uid="uid://cimlrtupluv3t" path="res://Assets/Audio/Audio_Events/SFX_Event/jump2.tres" id="9_784xr"]
+[ext_resource type="Resource" uid="uid://oppx02dij43p" path="res://Assets/Audio/Audio_Events/SFX_Event/jump3.tres" id="10_dehxn"]
+[ext_resource type="Resource" uid="uid://db3jdwf8lv2ww" path="res://Assets/Audio/Audio_Events/SFX_Event/jump4.tres" id="11_bs1d8"]
+[ext_resource type="Resource" uid="uid://bgn7mpufjh8hp" path="res://Assets/Audio/Audio_Events/SFX_Event/landing1.tres" id="12_n8qjx"]
+[ext_resource type="Resource" uid="uid://ckmf77kn67mpr" path="res://Assets/Audio/Audio_Events/SFX_Event/landing2.tres" id="13_0p6ha"]
+[ext_resource type="Resource" uid="uid://drkyheok4527q" path="res://Assets/Audio/Audio_Events/SFX_Event/landing3.tres" id="14_nnqxb"]
+[ext_resource type="Resource" uid="uid://b7j1pvm5mcnyj" path="res://Assets/Audio/Audio_Events/SFX_Event/respawn.tres" id="15_5dxcf"]
+[ext_resource type="Resource" uid="uid://dkqr8kf6443fl" path="res://Assets/Audio/Audio_Events/Music_Event/Menu.tres" id="16_q8845"]
+[ext_resource type="Resource" uid="uid://c2o0c4hdlqw1d" path="res://Assets/Audio/Audio_Events/Music_Event/Music.tres" id="17_kv8dw"]
+
+[node name="AudioManager" type="Node" unique_id=351854650 node_paths=PackedStringArray("music")]
+script = ExtResource("1_jrqis")
+events = Array[ExtResource("2_0tmfn")]([ExtResource("3_3704r"), ExtResource("4_3ryh0"), ExtResource("5_016cf"), ExtResource("6_2q6rt"), ExtResource("7_okcmh"), ExtResource("8_laluu"), ExtResource("9_784xr"), ExtResource("10_dehxn"), ExtResource("11_bs1d8"), ExtResource("12_n8qjx"), ExtResource("13_0p6ha"), ExtResource("14_nnqxb"), ExtResource("15_5dxcf"), ExtResource("16_q8845"), ExtResource("17_kv8dw")])
+music = NodePath("Music")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=251391170]
