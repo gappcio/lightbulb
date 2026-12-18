@@ -14,7 +14,9 @@
 [ext_resource type="Resource" uid="uid://cjtulxxloj1qg" path="res://Assets/Audio/Audio_Events/SFX_Event/jump1.tres" id="12_ilqae"]
 [ext_resource type="Resource" uid="uid://cimlrtupluv3t" path="res://Assets/Audio/Audio_Events/SFX_Event/jump2.tres" id="13_dh1h6"]
 [ext_resource type="Resource" uid="uid://b7j1pvm5mcnyj" path="res://Assets/Audio/Audio_Events/SFX_Event/respawn.tres" id="14_2thsi"]
+[ext_resource type="Resource" uid="uid://oppx02dij43p" path="res://Assets/Audio/Audio_Events/SFX_Event/jump3.tres" id="14_umehm"]
 [ext_resource type="Resource" uid="uid://bgn7mpufjh8hp" path="res://Assets/Audio/Audio_Events/SFX_Event/landing1.tres" id="15_dh1h6"]
+[ext_resource type="Resource" uid="uid://db3jdwf8lv2ww" path="res://Assets/Audio/Audio_Events/SFX_Event/jump4.tres" id="15_m3df5"]
 [ext_resource type="Resource" uid="uid://ckmf77kn67mpr" path="res://Assets/Audio/Audio_Events/SFX_Event/landing2.tres" id="16_2thsi"]
 [ext_resource type="Resource" uid="uid://drkyheok4527q" path="res://Assets/Audio/Audio_Events/SFX_Event/landing3.tres" id="17_umehm"]
 
@@ -141,5 +143,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1655494, 0)
 
 [node name="AudioManager" type="Node" parent="." unique_id=1777369863]
 script = ExtResource("6_sc0tq")
-events = Array[ExtResource("7_eftms")]([ExtResource("8_rlb8a"), ExtResource("9_3qec0"), ExtResource("10_4fo8g"), ExtResource("11_q4pim"), ExtResource("12_ilqae"), ExtResource("13_dh1h6"), ExtResource("14_2thsi"), ExtResource("15_dh1h6"), ExtResource("16_2thsi"), ExtResource("17_umehm")])
+events = Array[ExtResource("7_eftms")]([ExtResource("8_rlb8a"), ExtResource("9_3qec0"), ExtResource("10_4fo8g"), ExtResource("11_q4pim"), ExtResource("12_ilqae"), ExtResource("13_dh1h6"), ExtResource("14_umehm"), ExtResource("15_m3df5"), ExtResource("14_2thsi"), ExtResource("15_dh1h6"), ExtResource("16_2thsi"), ExtResource("17_umehm")])
 metadata/_custom_type_script = "uid://bls1x7n5iu4sv"

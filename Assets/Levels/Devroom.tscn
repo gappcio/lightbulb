@@ -617,16 +617,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.985271, 1.6390822, 3.611264
 
 [node name="Checkpoint2" parent="CheckpointGroup" unique_id=827987305 instance=ExtResource("3_dnr7e")]
 transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 8.32553, 10.559301, 5.1349525)
+active = true
 
 [node name="Checkpoint4" parent="CheckpointGroup" unique_id=1992252284 instance=ExtResource("3_dnr7e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.365555, 9.845547, 7.163475)
 
 [node name="Checkpoint5" parent="CheckpointGroup" unique_id=1154075004 instance=ExtResource("3_dnr7e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.709766, 8.056286, 10.266183)
-active = true
 
 [node name="Checkpoint6" parent="CheckpointGroup" unique_id=863949605 instance=ExtResource("3_dnr7e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.55355, 18.857395, 33.163414)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.12428, 18.857395, 44.234135)
 
 [node name="SM_BRICK" parent="CheckpointGroup" unique_id=1754287975 instance=ExtResource("12_8raup")]
 transform = Transform3D(1.7222409e-07, 7.2236023, -6.91517, -10, 2.3841856e-07, 0, 1.6487047e-07, 6.9151692, 7.2236032, 65.17287, 10.329074, 13.6725025)
@@ -742,8 +742,5 @@ transform = Transform3D(1.9999999, 0, -3.4641018, 0, 4, 0, 3.4641018, 0, 1.99999
 
 [node name="SM_BOLTS" parent="." unique_id=112060025 instance=ExtResource("61_beukb")]
 transform = Transform3D(9.307801, 0, 3.6557958, 0, 10, 0, -3.6557958, 0, 9.307801, 32.879322, 17.774721, 44.354233)
-
-[node name="SM_PLYWOOD_SHEET_01" parent="." unique_id=2131135233 instance=ExtResource("37_gsb8t")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.044283, 12.618813, 8.346772)
 
 [connection signal="body_entered" from="Kill Area" to="Kill Area" method="_on_body_entered"]
