@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AudioEvent" format=3 uid="uid://drkyheok4527q"]
+
+[ext_resource type="Script" uid="uid://cm7cp6o6quglc" path="res://Assets/Audio/AudioEvent.gd" id="1_lnf4i"]
+[ext_resource type="AudioStream" uid="uid://bbe4bx6pfbgg7" path="res://Assets/Audio/SFX/snd_lightbulb_landing3.ogg" id="2_blqtn"]
+
+[resource]
+script = ExtResource("1_lnf4i")
+id = &"landing3"
+stream = ExtResource("2_blqtn")
+metadata/_custom_type_script = "uid://cm7cp6o6quglc"

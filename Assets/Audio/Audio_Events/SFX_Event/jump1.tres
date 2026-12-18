@@ -5,6 +5,6 @@
 
 [resource]
 script = ExtResource("1_dqyvv")
-id = &"Jump1"
+id = &"jump1"
 stream = ExtResource("2_bhqw7")
 metadata/_custom_type_script = "uid://cm7cp6o6quglc"

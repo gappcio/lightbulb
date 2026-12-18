@@ -28,6 +28,8 @@ func start_new_game() -> void:
 
 func level_start(id: int) -> void:
 	
+	
+	
 	var level_data: LevelData = level_list.get_level(id)
 	if not level_data:
 		return

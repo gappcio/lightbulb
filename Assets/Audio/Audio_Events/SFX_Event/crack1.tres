@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AudioEvent" format=3 uid="uid://ocepsvet6hdh"]
+
+[ext_resource type="Script" uid="uid://cm7cp6o6quglc" path="res://Assets/Audio/AudioEvent.gd" id="1_hsugb"]
+[ext_resource type="AudioStream" uid="uid://cwije5s7kmy0e" path="res://Assets/Audio/SFX/snd_lightbulb_crack1.ogg" id="2_m4kda"]
+
+[resource]
+script = ExtResource("1_hsugb")
+id = &"crack1"
+stream = ExtResource("2_m4kda")
+metadata/_custom_type_script = "uid://cm7cp6o6quglc"

@@ -126,6 +126,8 @@ func _physics_process(delta: float) -> void:
 		apply_rolling(input)
 	
 	if Input.is_action_just_pressed("jump"):
+		var jump_sounds = ["jump1","jump2"]
+		_AudioManager.play_sfx(jump_sounds.pick_random())
 		jump_buffer = jump_buffer_max
 	else:
 		if jump_buffer <= 0.0:
@@ -183,6 +185,9 @@ func _integrate_forces(_state: PhysicsDirectBodyState3D) -> void:
 			damage_multiplier = 3.0
 		take_damage(damage * damage_multiplier)
 		collision_damage_timer = collision_damage_cooldown
+	if impact < collision_damage_threshold and collision_damage_timer <= 0.0:
+		var landing_sounds = ["landing1","landing2","landing3"]
+		
 
 
 func load_checkpoint_position(checkpoint_position: Vector3) -> void:
@@ -199,6 +204,8 @@ func is_on_floor() -> bool:
 
 
 func die() -> void:
+	var death_sounds = ["break1","break2"]
+	_AudioManager.play_sfx(death_sounds.pick_random())
 	UIMANAGER.show_message()
 	dead = true
 	#Engine.time_scale = 0.2
@@ -217,6 +224,7 @@ func die() -> void:
 	visible = false
 	freeze = true
 	await get_tree().create_timer(5.0).timeout
+	_AudioManager.play_sfx("respawn")
 	freeze = false
 	visible = true
 	global_position = active_checkpoint.global_position
@@ -224,11 +232,13 @@ func die() -> void:
 	angular_velocity = Vector3.ZERO
 	
 	
-	health = 100.00 
+	health = max_health 
 	dead = false
 
 
 func take_damage(damage: float) -> void:
+	var Damage_sounds = ["crack1","crack2"]
+	_AudioManager.play_sfx(Damage_sounds.pick_random())
 	health -= damage
 	UIMANAGER.show_damage_overlay()
 	UIMANAGER.set_health(health)

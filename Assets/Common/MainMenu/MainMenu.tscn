@@ -2,8 +2,11 @@
 
 [ext_resource type="Script" uid="uid://b7r2hicj5dh4f" path="res://Assets/Common/MainMenu/MainMenu.gd" id="1_73ht5"]
 [ext_resource type="Texture2D" uid="uid://cadus1f2qtqca" path="res://Assets/Common/MainMenu/zarowa.png" id="1_aq445"]
+[ext_resource type="Script" uid="uid://bls1x7n5iu4sv" path="res://Assets/Audio/AudioManager.gd" id="3_55l72"]
+[ext_resource type="Script" uid="uid://cm7cp6o6quglc" path="res://Assets/Audio/AudioEvent.gd" id="4_faqp0"]
+[ext_resource type="Resource" uid="uid://dkqr8kf6443fl" path="res://Assets/Audio/Audio_Events/Music_Event/Menu.tres" id="5_4yy0b"]
 
-[node name="MainMenu" type="Control" unique_id=272412618]
+[node name="MainMenu" type="Control" unique_id=272412618 node_paths=PackedStringArray("_Audio_manager")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,6 +14,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_73ht5")
+_Audio_manager = NodePath("AudioManager")
 
 [node name="GameNameLabel" type="Label" parent="." unique_id=1637545563]
 layout_mode = 1
@@ -73,5 +77,10 @@ offset_bottom = 449.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_aq445")
+
+[node name="AudioManager" type="Node" parent="." unique_id=971060144]
+script = ExtResource("3_55l72")
+events = Array[ExtResource("4_faqp0")]([ExtResource("5_4yy0b")])
+metadata/_custom_type_script = "uid://bls1x7n5iu4sv"
 
 [connection signal="pressed" from="MenuButtons/ButtonStartNewGame" to="." method="_on_button_start_new_game_pressed"]

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AudioEvent" format=3 uid="uid://dkqr8kf6443fl"]
+
+[ext_resource type="Script" uid="uid://cm7cp6o6quglc" path="res://Assets/Audio/AudioEvent.gd" id="1_joxtm"]
+[ext_resource type="AudioStream" uid="uid://bbf5xfdb21m1u" path="res://Assets/Audio/Music/mus_menu.ogg" id="2_isxxi"]
+
+[resource]
+script = ExtResource("1_joxtm")
+id = &"Menu"
+stream = ExtResource("2_isxxi")
+bus = &"Music"
+metadata/_custom_type_script = "uid://cm7cp6o6quglc"

@@ -3,9 +3,12 @@
 [ext_resource type="Script" uid="uid://cpl8tb6x6t0t3" path="res://Assets/Levels/Level.gd" id="1_dnr7e"]
 [ext_resource type="Script" uid="uid://dyk12edmimxtp" path="res://Assets/Common/Wall/Wall.gd" id="1_te44k"]
 [ext_resource type="PackedScene" uid="uid://dixwquydol8kf" path="res://Assets/Objects/Player/CheckpointGroup.tscn" id="2_2xgqf"]
+[ext_resource type="Script" uid="uid://bls1x7n5iu4sv" path="res://Assets/Audio/AudioManager.gd" id="2_beukb"]
 [ext_resource type="PackedScene" uid="uid://8prsurthl88i" path="res://Assets/Asset_pack/Prefabs/SM_METALL_BOX.prefab.scn" id="3_bur0h"]
 [ext_resource type="PackedScene" uid="uid://cy3ugiri33a0x" path="res://Assets/Objects/Player/Checkpoint.tscn" id="3_dnr7e"]
+[ext_resource type="Script" uid="uid://cm7cp6o6quglc" path="res://Assets/Audio/AudioEvent.gd" id="3_g1h4m"]
 [ext_resource type="Material" uid="uid://c5gb4qbpl77kb" path="res://Assets/Asset_pack/Materials/Ground.material" id="3_l3tut"]
+[ext_resource type="Resource" uid="uid://c2o0c4hdlqw1d" path="res://Assets/Audio/Audio_Events/Music_Event/Music.tres" id="4_fcyia"]
 [ext_resource type="PackedScene" uid="uid://b4n38tev3c3tg" path="res://Assets/Asset_pack/Prefabs/SM_Woods_03.prefab.scn" id="5_8raup"]
 [ext_resource type="ArrayMesh" uid="uid://du6oq4tacg3im" path="res://Assets/Asset_pack/Models/extracted/SM_Large_Wood_Box.Drawer_Lock.mesh" id="6_0r28g"]
 [ext_resource type="ArrayMesh" uid="uid://cinn1jteslnx3" path="res://Assets/Asset_pack/Models/extracted/SM_Large_Wood_Box.SM_Large_Wood_Box.mesh" id="9_bur0h"]
@@ -167,8 +170,14 @@ bottom_radius = 0.6748047
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_56pq6"]
 radius = 0.6723633
 
-[node name="Devroom" type="Node3D" unique_id=1131316022]
+[node name="Devroom" type="Node3D" unique_id=1131316022 node_paths=PackedStringArray("_AudioManager")]
 script = ExtResource("1_dnr7e")
+_AudioManager = NodePath("AudioManager")
+
+[node name="AudioManager" type="Node" parent="." unique_id=312337357]
+script = ExtResource("2_beukb")
+events = Array[ExtResource("3_g1h4m")]([ExtResource("4_fcyia")])
+metadata/_custom_type_script = "uid://bls1x7n5iu4sv"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1796959241]
 environment = SubResource("Environment_x2f44")
@@ -271,7 +280,7 @@ shape = SubResource("ConcavePolygonShape3D_c4ng7")
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 1.5895145, 0.64400387, -2.722927)
 
 [node name="SM_GAS_CYLINDER_01" parent="Walls" unique_id=725461797 instance=ExtResource("11_bsd4e")]
-transform = Transform3D(-2.7011983, 4.207557, -4.032469e-07, 4.207557, 2.7011983, 1.6870261e-07, 3.5981498e-07, -2.4819693e-07, -4.9999995, -1.6761466, 1.3210568, -0.64656436)
+transform = Transform3D(-2.9091244, 4.066571, -4.112114e-07, 4.066571, 2.9091244, 1.4823546e-07, 3.5981492e-07, -2.4819684e-07, -4.9999986, -1.6761466, 0.9665142, -0.64656436)
 
 [node name="SM_BRICK" parent="Walls" unique_id=1245503180 instance=ExtResource("12_8raup")]
 transform = Transform3D(0.77270937, 0, -9.970102, 0, 10, 0, 9.970102, 0, 0.77270937, -7.120398, 1.1098781, -1.4501233)
@@ -535,6 +544,7 @@ transform = Transform3D(7.928007, 0.029775348, -0.10965109, -0.024092278, 9.9975
 
 [node name="Checkpoint" parent="CheckpointGroup" unique_id=1842449638 instance=ExtResource("3_dnr7e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.985271, 1.6390822, 3.6112642)
+active = true
 
 [node name="Checkpoint2" parent="CheckpointGroup" unique_id=827987305 instance=ExtResource("3_dnr7e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.508759, 9.809077, 2.1746423)
@@ -547,7 +557,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.365555, 9.845547, 7.163475
 
 [node name="Checkpoint5" parent="CheckpointGroup" unique_id=1154075004 instance=ExtResource("3_dnr7e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.709766, 8.056286, 10.266183)
-active = true
 
 [node name="Checkpoint6" parent="CheckpointGroup" unique_id=863949605 instance=ExtResource("3_dnr7e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.55355, 18.857395, 33.163414)
