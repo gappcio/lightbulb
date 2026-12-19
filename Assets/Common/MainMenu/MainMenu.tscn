@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://gktbk81372lo"]
 
 [ext_resource type="Script" uid="uid://b7r2hicj5dh4f" path="res://Assets/Common/MainMenu/MainMenu.gd" id="1_73ht5"]
-[ext_resource type="Texture2D" uid="uid://cadus1f2qtqca" path="res://Assets/Common/MainMenu/zarowa.png" id="1_aq445"]
+[ext_resource type="Texture2D" uid="uid://ctiyf8c4v6giu" path="res://Assets/Logo_lightbulb.png" id="2_4yy0b"]
 [ext_resource type="Script" uid="uid://bls1x7n5iu4sv" path="res://Assets/Audio/AudioManager.gd" id="3_55l72"]
 [ext_resource type="Script" uid="uid://cm7cp6o6quglc" path="res://Assets/Audio/AudioEvent.gd" id="4_faqp0"]
 [ext_resource type="Resource" uid="uid://dkqr8kf6443fl" path="res://Assets/Audio/Audio_Events/Music_Event/Menu.tres" id="5_4yy0b"]
 
-[node name="MainMenu" type="Control" unique_id=272412618 node_paths=PackedStringArray("_Audio_manager")]
+[node name="MainMenu" type="Control" unique_id=272412618]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,21 +14,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_73ht5")
-_Audio_manager = NodePath("AudioManager")
-
-[node name="GameNameLabel" type="Label" parent="." unique_id=1637545563]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -360.0
-offset_right = 360.0
-offset_bottom = 389.0
-grow_horizontal = 2
-theme_override_font_sizes/font_size = 163
-text = "zaruwka"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="MenuButtons" type="VBoxContainer" parent="." unique_id=131630324]
 layout_mode = 1
@@ -64,19 +49,20 @@ theme_override_font_sizes/font_size = 61
 text = "Customization"
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1760418420]
-custom_maximum_size = Vector2(600, 600)
+custom_maximum_size = Vector2(1393, 595)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -297.0
-offset_top = 389.0
-offset_right = 303.0
-offset_bottom = 449.0
+offset_left = -435.99994
+offset_top = 19.000015
+offset_right = 957.0
+offset_bottom = 74.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_aq445")
+rotation = 0.082638584
+texture = ExtResource("2_4yy0b")
 
 [node name="AudioManager" type="Node" parent="." unique_id=971060144]
 script = ExtResource("3_55l72")
