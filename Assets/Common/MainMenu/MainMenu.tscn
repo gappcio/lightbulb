@@ -46,6 +46,13 @@ transform = Transform3D(-0.017101444, 0.999808, -0.009564785, -0.9998525, -0.017
 [node name="Lightbulb" parent="Node3D" unique_id=2006038413 instance=ExtResource("3_vkdyg")]
 transform = Transform3D(-0.0070059183, 0.76081747, 0.48073697, -0.89986277, 0.0015925262, -0.015634295, -0.014067139, -0.48078543, 0.7606888, -0.9219212, 0.33937544, -1.7028418)
 
+[node name="OmniLight3D" type="OmniLight3D" parent="Node3D/Lightbulb" unique_id=1166591921]
+transform = Transform3D(1.111111, 6.519258e-09, 0, 0, 1.1111108, -1.1920929e-07, 0, 0, 1.1111112, -0.46748108, -0.3336814, 1.9440985)
+light_color = Color(1.3149997, 1.2078327, 0.68399256, 1)
+light_energy = 1.41
+light_size = 0.234
+light_specular = 1.389
+
 [node name="SM_Box_Of_Nails" parent="Node3D" unique_id=1334094653 instance=ExtResource("4_hqjs6")]
 transform = Transform3D(0.8985183, 0.08186525, 4.9179225, -0.040259607, 4.999262, -0.075863674, -4.9184394, -0.025965735, 0.8990445, -0.74253374, 0.016611941, 1.2438813)
 
@@ -56,7 +63,7 @@ transform = Transform3D(4.040924, 5.0135927, -0.08254345, -0.3089369, 0.8234576,
 transform = Transform3D(-0.00037166063, 0.89928234, 0.035936303, -0.8999663, -6.0090082e-05, -0.0078035444, -0.007794913, -0.03593809, 0.8992479, -0.6931364, 0.33605134, -1.3367907)
 
 [node name="Lightbulb3" parent="Node3D" unique_id=662207849 instance=ExtResource("3_vkdyg")]
-transform = Transform3D(0.85719854, -0.05235751, -0.26920202, 0.064451195, 0.8971633, 0.030736277, 0.26656574, -0.048552662, 0.8582442, -0.1970882, 0.039994862, -0.12564617)
+transform = Transform3D(0.5089395, -0.061903074, 0.73969394, 0.06445119, 0.8971633, 0.030736282, -0.7394778, 0.03559046, 0.5117673, -0.1970882, 0.039994862, -0.12564617)
 
 [node name="SM_Woods_05" parent="Node3D" unique_id=1052483965 instance=ExtResource("2_0ata8")]
 transform = Transform3D(-0.01710144, 0.999808, -0.009564783, -0.9998525, -0.017085241, 0.0017723148, 0.0016085597, 0.009593689, 0.9999526, -1.6464012, 0.7123501, 3.079859)
@@ -96,6 +103,12 @@ transform = Transform3D(7.071068, 0, 7.071068, 0, 10, 0, -7.071068, 0, 7.071068,
 
 [node name="SM_Claw_Hammer" parent="Node3D" unique_id=1352644694 instance=ExtResource("7_ng4wj")]
 transform = Transform3D(9.659258, 2.5881906, 1.1313341e-07, 0, -4.3711393e-07, 10, 2.5881906, -9.659258, -4.222196e-07, 0.0888626, 0.09560051, 1.6350542)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Node3D" unique_id=1452798052]
+transform = Transform3D(0.027724693, -0.60375595, 0.796687, 0.020997986, 0.79716927, 0.6033907, -0.9993951, 1.8637725e-09, 0.03477893, 4.047628, 2.5534987, 0.39700538)
+light_energy = 10.391
+shadow_enabled = true
+spot_angle = 44.15098
 
 [node name="MenuButtons" type="VBoxContainer" parent="." unique_id=131630324]
 layout_mode = 1

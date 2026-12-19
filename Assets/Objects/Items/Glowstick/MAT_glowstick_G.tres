@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cyar7mxo21mtx"]
+
+[resource]
+emission_enabled = true
+emission = Color(0, 0.8980392, 0.15686275, 1)

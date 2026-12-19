@@ -5,6 +5,7 @@ class_name UI
 @onready var damage_screen: ColorRect = $DamageScreen
 @onready var player_health: ProgressBar = $PlayerHealth
 @onready var message_label: Label = $Message
+@onready var sprite: Sprite2D = $Zarowa
 
 
 var message = [
@@ -21,7 +22,7 @@ var total_weight := 0.0
 var acc_weight = []
 var previous_message = null
 var message_tween: Tween
-
+var sprite_tween: Tween
 
 func _ready() -> void:
 	message_label.text = ""
@@ -68,6 +69,7 @@ func show_message() -> void:
 	
 	var callback = func():
 		message_label.text = ""
+		
 	message_tween = create_tween()
 	var mes = pick_random_message()
 	message_label.text = mes
@@ -75,6 +77,8 @@ func show_message() -> void:
 	message_tween.tween_property(message_label, "modulate", Color(1.0, 1.0, 1.0, 1.0), 4.0)
 	message_tween.tween_property(message_label, "modulate", Color(1.0, 1.0, 1.0, 0.0), 1.0)
 	message_tween.tween_callback(callback)
+	
+	
 
 
 func set_health(health: float) -> void:

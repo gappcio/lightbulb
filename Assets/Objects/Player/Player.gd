@@ -189,8 +189,8 @@ func _integrate_forces(_state: PhysicsDirectBodyState3D) -> void:
 		take_damage(damage * damage_multiplier)
 		collision_damage_timer = collision_damage_cooldown
 	if impact < collision_damage_threshold and collision_damage_timer <= 0.0:
-		var landing_sounds = ["landing1","landing2","landing3"]
-		
+		#var landing_sounds = ["landing1","landing2","landing3"]
+		pass
 
 
 func load_checkpoint_position(checkpoint_position: Vector3) -> void:
