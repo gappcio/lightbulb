@@ -183,9 +183,9 @@ func _integrate_forces(_state: PhysicsDirectBodyState3D) -> void:
 	
 	if impact > collision_damage_threshold and collision_damage_timer <= 0.0:
 		var damage := (impact - collision_damage_threshold)
-		var damage_multiplier := 1.0
+		var damage_multiplier := 3.0
 		if damage > damage_multiplier_threshold:
-			damage_multiplier = 3.0
+			damage_multiplier = 6.0
 		take_damage(damage * damage_multiplier)
 		collision_damage_timer = collision_damage_cooldown
 	if impact < collision_damage_threshold and collision_damage_timer <= 0.0:

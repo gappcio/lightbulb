@@ -719,7 +719,6 @@ shape = SubResource("ConcavePolygonShape3D_ya73n")
 
 [node name="Checkpoint" parent="CheckpointGroup" unique_id=1842449638 instance=ExtResource("3_dnr7e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.985271, 1.6390822, 3.6112642)
-active = true
 
 [node name="Checkpoint2" parent="CheckpointGroup" unique_id=827987305 instance=ExtResource("3_dnr7e")]
 transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 8.32553, 10.559301, 5.1349525)
@@ -732,6 +731,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.709766, 8.056286, 10.26618
 
 [node name="Checkpoint6" parent="CheckpointGroup" unique_id=863949605 instance=ExtResource("3_dnr7e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.14815, 20.173368, 36.631218)
+active = true
 
 [node name="Checkpoint7" parent="CheckpointGroup" unique_id=1750279765 instance=ExtResource("3_dnr7e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.560284, 19.346478, 44.010513)
@@ -768,7 +768,7 @@ shape = SubResource("BoxShape3D_ofw4c")
 debug_color = Color(0.9807982, 0, 0.3806079, 0.41960785)
 
 [node name="SM_Woods_03" parent="." unique_id=1863660403 instance=ExtResource("5_8raup")]
-transform = Transform3D(-2.3770733, 0.57547164, -6.762512, 0.13702092, 9.983427, 0.38980928, 8.8860855, 1.9994404e-08, -1.815018, 56.599392, 19.430666, 38.60601)
+transform = Transform3D(-2.378835, 0.42818177, -6.767525, 0.101950906, 9.9908285, 0.290039, 8.8860855, 1.0696613e-08, -1.815018, 56.599392, 18.78143, 38.60601)
 
 [node name="SM_WIRES" parent="." unique_id=709336697 instance=ExtResource("36_v4mju")]
 transform = Transform3D(27.130049, 0, 12.8047, 0, 29.999998, 0, -12.8047, 0, 27.130049, 62.61396, 13.947867, 22.422522)
