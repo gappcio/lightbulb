@@ -1,6 +1,7 @@
 extends Node3D
 class_name Level
 
+@export var Level_enviroment: WorldEnvironment
 
 var checkpoint_list: Array[Checkpoint]
 

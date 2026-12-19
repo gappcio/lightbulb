@@ -1,7 +1,7 @@
 extends Control
 class_name MainMenu
 
-
+@export var _3D_Scene: Node3D
 const BASE_WINDOW_SIZE: Vector2i = Vector2i(1920, 1080)
 
 
@@ -13,3 +13,4 @@ func _ready() -> void:
 
 func _on_button_start_new_game_pressed() -> void:
 	GLOBAL.game.start_new_game()
+	_3D_Scene.queue_free()

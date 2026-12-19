@@ -1,12 +1,21 @@
 [gd_scene format=3 uid="uid://gktbk81372lo"]
 
 [ext_resource type="Script" uid="uid://b7r2hicj5dh4f" path="res://Assets/Common/MainMenu/MainMenu.gd" id="1_73ht5"]
+[ext_resource type="PackedScene" uid="uid://3o3byr8sqsf7" path="res://Assets/Asset_pack/Prefabs/SM_Woods_01.prefab.scn" id="2_0ata8"]
 [ext_resource type="Texture2D" uid="uid://ctiyf8c4v6giu" path="res://Assets/Logo_lightbulb.png" id="2_4yy0b"]
 [ext_resource type="Script" uid="uid://bls1x7n5iu4sv" path="res://Assets/Audio/AudioManager.gd" id="3_55l72"]
+[ext_resource type="PackedScene" uid="uid://c3hi3l433petk" path="res://Assets/Models/Lightbulb/Lightbulb.glb" id="3_vkdyg"]
 [ext_resource type="Script" uid="uid://cm7cp6o6quglc" path="res://Assets/Audio/AudioEvent.gd" id="4_faqp0"]
+[ext_resource type="PackedScene" uid="uid://cuuwjcybn4u0j" path="res://Assets/Asset_pack/Prefabs/SM_Box_Of_Nails.prefab.scn" id="4_hqjs6"]
 [ext_resource type="Resource" uid="uid://dkqr8kf6443fl" path="res://Assets/Audio/Audio_Events/Music_Event/Menu.tres" id="5_4yy0b"]
+[ext_resource type="PackedScene" uid="uid://ioi5bfenj808" path="res://Assets/Asset_pack/Prefabs/SM_Cardboard_Box_02_Opem.prefab.scn" id="5_ng4wj"]
+[ext_resource type="PackedScene" uid="uid://cycxlo5uet1o4" path="res://Assets/Asset_pack/Prefabs/SM_Camping_Matches.prefab.scn" id="6_hqjs6"]
+[ext_resource type="PackedScene" uid="uid://buyl083pjhaxf" path="res://Assets/Asset_pack/Prefabs/SM_Claw_Hammer.prefab.scn" id="7_ng4wj"]
 
-[node name="MainMenu" type="Control" unique_id=272412618]
+[sub_resource type="Environment" id="Environment_0ata8"]
+background_energy_multiplier = 3.0
+
+[node name="MainMenu" type="Control" unique_id=272412618 node_paths=PackedStringArray("_3D_Scene")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,6 +23,79 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_73ht5")
+_3D_Scene = NodePath("Node3D")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1545291552]
+
+[node name="Camera3D" type="Camera3D" parent="Node3D" unique_id=1317969814]
+transform = Transform3D(0.25103372, -0.12287933, 0.9601473, 0.02521414, 0.9924034, 0.120415136, -0.9676499, -0.006018971, 0.25222504, 1.747926, 0.80735266, 0.32754242)
+fov = 65.615
+
+[node name="SM_Woods_01" parent="Node3D" unique_id=1089313773 instance=ExtResource("2_0ata8")]
+transform = Transform3D(0.999808, 0.017101392, -0.009564789, -0.01708521, 0.9998525, 0.0017723178, 0.009593688, -0.0016085589, 0.9999527, -0.30615452, -0.50067765, 1.0750126)
+
+[node name="SM_Woods_02" parent="Node3D" unique_id=955105037 instance=ExtResource("2_0ata8")]
+transform = Transform3D(0.999808, 0.017120399, -0.00953072, -0.017085211, 0.999847, 0.0037630806, 0.009593689, -0.0035995208, 0.9999475, -0.28679252, -0.5042655, -0.94919294)
+
+[node name="SM_Woods_03" parent="Node3D" unique_id=78973175 instance=ExtResource("2_0ata8")]
+transform = Transform3D(-0.017101444, 0.999808, -0.009564785, -0.9998525, -0.017085241, 0.0017723149, 0.00160856, 0.009593689, 0.9999526, -1.627083, 0.7087704, 1.0602336)
+
+[node name="SM_Woods_04" parent="Node3D" unique_id=579150080 instance=ExtResource("2_0ata8")]
+transform = Transform3D(-0.017101444, 0.999808, -0.009564785, -0.9998525, -0.01708524, 0.0017723149, 0.00160856, 0.009593689, 0.9999526, -1.6077209, 0.7051827, -0.9639715)
+
+[node name="Lightbulb" parent="Node3D" unique_id=2006038413 instance=ExtResource("3_vkdyg")]
+transform = Transform3D(-0.0070059183, 0.76081747, 0.48073697, -0.89986277, 0.0015925262, -0.015634295, -0.014067139, -0.48078543, 0.7606888, -0.9219212, 0.33937544, -1.7028418)
+
+[node name="SM_Box_Of_Nails" parent="Node3D" unique_id=1334094653 instance=ExtResource("4_hqjs6")]
+transform = Transform3D(0.8985183, 0.08186525, 4.9179225, -0.040259607, 4.999262, -0.075863674, -4.9184394, -0.025965735, 0.8990445, -0.74253374, 0.016611941, 1.2438813)
+
+[node name="SM_Cardboard_Box_02_Opem" parent="Node3D" unique_id=1933465175 instance=ExtResource("5_ng4wj")]
+transform = Transform3D(4.040924, 5.0135927, -0.08254345, -0.3089369, 0.8234576, -4.5642786, -2.271921, 8.805388, 0.4738381, -0.60038644, 0.36761722, -2.464841)
+
+[node name="Lightbulb2" parent="Node3D" unique_id=1588494574 instance=ExtResource("3_vkdyg")]
+transform = Transform3D(-0.00037166063, 0.89928234, 0.035936303, -0.8999663, -6.0090082e-05, -0.0078035444, -0.007794913, -0.03593809, 0.8992479, -0.6931364, 0.33605134, -1.3367907)
+
+[node name="Lightbulb3" parent="Node3D" unique_id=662207849 instance=ExtResource("3_vkdyg")]
+transform = Transform3D(0.85719854, -0.05235751, -0.26920202, 0.064451195, 0.8971633, 0.030736277, 0.26656574, -0.048552662, 0.8582442, -0.1970882, 0.039994862, -0.12564617)
+
+[node name="SM_Woods_05" parent="Node3D" unique_id=1052483965 instance=ExtResource("2_0ata8")]
+transform = Transform3D(-0.01710144, 0.999808, -0.009564783, -0.9998525, -0.017085241, 0.0017723148, 0.0016085597, 0.009593689, 0.9999526, -1.6464012, 0.7123501, 3.079859)
+
+[node name="SM_Woods_06" parent="Node3D" unique_id=545960422 instance=ExtResource("2_0ata8")]
+transform = Transform3D(0.999808, 0.01710139, -0.009564789, -0.01708521, 0.9998525, 0.0017723178, 0.009593688, -0.0016085588, 0.9999527, -0.32577282, -0.4970425, 3.1260095)
+
+[node name="SM_Woods_07" parent="Node3D" unique_id=1390369790 instance=ExtResource("2_0ata8")]
+transform = Transform3D(0.999808, 0.017101388, -0.009564789, -0.01708521, 0.9998525, 0.0017723178, 0.009593688, -0.0016085587, 0.9999527, -0.2676133, -0.50781924, -2.9542859)
+
+[node name="SM_Woods_08" parent="Node3D" unique_id=565712896 instance=ExtResource("2_0ata8")]
+transform = Transform3D(-0.017101437, 0.99980795, -0.0095647825, -0.9998524, -0.01708524, 0.0017723148, 0.0016085595, 0.009593689, 0.99995255, -1.5884215, 0.70160675, -2.981614)
+
+[node name="SM_Woods_09" parent="Node3D" unique_id=941588709 instance=ExtResource("2_0ata8")]
+transform = Transform3D(-0.017101442, 0.999808, -0.009564784, -0.9998525, -0.017085241, 0.0017723148, 0.0016085599, 0.009593689, 0.9999526, -1.5929806, 2.7026095, 1.0570258)
+
+[node name="SM_Woods_10" parent="Node3D" unique_id=865951818 instance=ExtResource("2_0ata8")]
+transform = Transform3D(-0.017101442, 0.999808, -0.009564784, -0.9998525, -0.01708524, 0.0017723148, 0.0016085599, 0.009593689, 0.9999526, -1.5736184, 2.6990218, -0.9671792)
+
+[node name="SM_Woods_11" parent="Node3D" unique_id=739039614 instance=ExtResource("2_0ata8")]
+transform = Transform3D(-0.017101439, 0.999808, -0.0095647825, -0.9998525, -0.017085241, 0.0017723148, 0.0016085596, 0.009593689, 0.9999526, -1.6122986, 2.7061894, 3.0766513)
+
+[node name="SM_Woods_12" parent="Node3D" unique_id=1122330061 instance=ExtResource("2_0ata8")]
+transform = Transform3D(-0.017101439, 0.999808, -0.0095647825, -0.9998525, -0.01708524, 0.0017723148, 0.0016085596, 0.009593689, 0.9999526, -1.554319, 2.695446, -2.9848218)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Node3D" unique_id=1202799098]
+environment = SubResource("Environment_0ata8")
+
+[node name="SM_Woods_13" parent="Node3D" unique_id=351587948 instance=ExtResource("2_0ata8")]
+transform = Transform3D(-0.017101437, 0.99980795, -0.0095647825, -0.9998524, -0.01708524, 0.0017723148, 0.0016085595, 0.009593689, 0.99995255, -1.5884215, 0.70160675, -5.003957)
+
+[node name="SM_Woods_14" parent="Node3D" unique_id=1977890753 instance=ExtResource("2_0ata8")]
+transform = Transform3D(-0.017101439, 0.999808, -0.0095647825, -0.9998525, -0.01708524, 0.0017723148, 0.0016085596, 0.009593689, 0.9999526, -1.554319, 2.695446, -5.007164)
+
+[node name="SM_Camping_Matches" parent="Node3D" unique_id=674812770 instance=ExtResource("6_hqjs6")]
+transform = Transform3D(7.071068, 0, 7.071068, 0, 10, 0, -7.071068, 0, 7.071068, -0.645439, 0.019607425, -0.18958187)
+
+[node name="SM_Claw_Hammer" parent="Node3D" unique_id=1352644694 instance=ExtResource("7_ng4wj")]
+transform = Transform3D(9.659258, 2.5881906, 1.1313341e-07, 0, -4.3711393e-07, 10, 2.5881906, -9.659258, -4.222196e-07, 0.0888626, 0.09560051, 1.6350542)
 
 [node name="MenuButtons" type="VBoxContainer" parent="." unique_id=131630324]
 layout_mode = 1
@@ -55,13 +137,14 @@ anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -435.99994
-offset_top = 19.000015
-offset_right = 957.0
-offset_bottom = 74.0
+offset_left = -25.0
+offset_top = -28.999992
+offset_right = 1368.0
+offset_bottom = 26.0
 grow_horizontal = 2
 grow_vertical = 2
 rotation = 0.082638584
+scale = Vector2(0.7, 0.7)
 texture = ExtResource("2_4yy0b")
 
 [node name="AudioManager" type="Node" parent="." unique_id=971060144]

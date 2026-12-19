@@ -81,7 +81,17 @@ func spawn_dead_player() -> void:
 		await get_tree().create_timer(0.1).timeout
 		player_dead.global_position = Vector3(0.0, -100000.0, 0.0)
 		player_dead.preload_smashed_mesh()
-
+		var tween = create_tween()
+		var enviroment = current_level.Level_enviroment.environment
+		tween.tween_property(enviroment, "adjustment_brightness" , 1.0 , 1.5)
+		
+	
+func end_level( ) -> void:
+		var tween = create_tween()
+		var enviroment = current_level.Level_enviroment.environment
+		tween.tween_property(enviroment, "adjustment_brightness" , 0 , 1.5)
+		UIMANAGER.message
+		
 
 func respawn_player() -> void:
 	pass
