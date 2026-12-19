@@ -8,6 +8,6 @@ metallic = 0.17
 metallic_specular = 0.62
 roughness = 0.19
 rim_enabled = true
-rim = 0.21
+rim = 0.33
 refraction_scale = 0.24
 refraction_texture_channel = 1

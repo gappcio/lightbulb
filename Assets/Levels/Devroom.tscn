@@ -181,15 +181,16 @@ size = Vector3(85.93889, 1, 69.203255)
 [sub_resource type="BoxMesh" id="BoxMesh_wb1bp"]
 size = Vector3(115.0105, 3.5421, 79.815216)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0snyh"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_beukb"]
 emission_enabled = true
 emission = Color(1, 0, 0, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_njpkf"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wb1bp"]
 emission_enabled = true
-emission = Color(0, 0.5478087, 0.92783225, 1)
+emission = Color(0, 0, 1, 1)
+emission_energy_multiplier = 3.76
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_boydo"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g1h4m"]
 emission_enabled = true
 emission = Color(0, 1, 0, 1)
 
@@ -738,19 +739,19 @@ active = true
 transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 8.32553, 10.559301, 5.1349525)
 
 [node name="Checkpoint4" parent="CheckpointGroup" unique_id=1992252284 instance=ExtResource("3_dnr7e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.365555, 14.651289, 19.065384)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.365555, 14.7831745, 19.065384)
 
 [node name="Checkpoint5" parent="CheckpointGroup" unique_id=1154075004 instance=ExtResource("3_dnr7e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.709766, 8.056286, 10.266183)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.709766, 8.123552, 10.266183)
 
 [node name="Checkpoint7" parent="CheckpointGroup" unique_id=1750279765 instance=ExtResource("3_dnr7e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.619854, 20.565401, 37.395325)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.619854, 20.165442, 38.530804)
 
 [node name="Checkpoint8" parent="CheckpointGroup" unique_id=2032198104 instance=ExtResource("3_dnr7e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.82774, 19.171707, 43.839863)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.82774, 18.96011, 43.839863)
 
 [node name="Checkpoint9" parent="CheckpointGroup" unique_id=1637231910 instance=ExtResource("3_dnr7e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.056872, 4.9804516, 34.436424)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.056872, 5.2852516, 34.436424)
 
 [node name="Kill Area" type="Area3D" parent="." unique_id=1212016566]
 transform = Transform3D(0.9996326, 0.023761753, -0.013038693, -0.023846354, 0.9996953, -0.0063718865, 0.012883313, 0.006680471, 0.9998947, -21.36152, 0.495862, 0)
@@ -866,7 +867,7 @@ mesh = SubResource("BoxMesh_wb1bp")
 transform = Transform3D(-0.22708979, 0, -0.97387385, 0, 1, 0, 0.97387385, 0, -0.22708979, -8.227348, 5.9849353, 2.7284179)
 
 [node name="Cylinder" parent="Glowstick/glowstick" parent_id_path=PackedInt32Array(568590972, 2119014001) index="0" unique_id=1572955302]
-surface_material_override/0 = SubResource("StandardMaterial3D_0snyh")
+surface_material_override/0 = SubResource("StandardMaterial3D_beukb")
 
 [node name="OmniLight3D" parent="Glowstick" index="2" unique_id=830870545]
 transform = Transform3D(0.99999994, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, 0.99999994, -0.07880592, 0.17910147, 0)
@@ -877,9 +878,6 @@ omni_range = 1.9919326
 transform = Transform3D(-0.22708979, 0, -0.97387385, 0, 1, 0, 0.97387385, 0, -0.22708979, -10.884066, 8.408599, 34.613895)
 visible = false
 
-[node name="Cylinder" parent="Glowstick7/glowstick" parent_id_path=PackedInt32Array(952875772, 2119014001) index="0" unique_id=1572955302]
-surface_material_override/0 = SubResource("StandardMaterial3D_0snyh")
-
 [node name="OmniLight3D" parent="Glowstick7" index="2" unique_id=830870545]
 transform = Transform3D(0.99999994, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, 0.99999994, -0.07880592, 0.17910147, 0)
 light_color = Color(1.4117873, 0.8139498, 0.8139498, 1)
@@ -889,7 +887,7 @@ omni_range = 1.9919326
 transform = Transform3D(-0.22708979, 0, -0.97387385, 0, 1, 0, 0.97387385, 0, -0.22708979, 14.797692, 9.248422, 8.459286)
 
 [node name="Cylinder" parent="Glowstick2/glowstick" parent_id_path=PackedInt32Array(2107206847, 2119014001) index="0" unique_id=1572955302]
-surface_material_override/0 = SubResource("StandardMaterial3D_njpkf")
+surface_material_override/0 = SubResource("StandardMaterial3D_wb1bp")
 
 [node name="OmniLight3D" parent="Glowstick2" index="2" unique_id=830870545]
 transform = Transform3D(0.99999994, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, 0.99999994, -0.07880592, 0.17910147, 0)
@@ -900,7 +898,7 @@ omni_range = 1.9919326
 transform = Transform3D(0.7833475, 0, -0.62158406, 0, 1, 0, 0.62158406, 0, 0.7833475, 18.188925, 6.718878, 7.206862)
 
 [node name="Cylinder" parent="Glowstick3/glowstick" parent_id_path=PackedInt32Array(1396011265, 2119014001) index="0" unique_id=1572955302]
-surface_material_override/0 = SubResource("StandardMaterial3D_njpkf")
+surface_material_override/0 = SubResource("StandardMaterial3D_wb1bp")
 
 [node name="OmniLight3D" parent="Glowstick3" index="2" unique_id=830870545]
 transform = Transform3D(0.99999994, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, 0.99999994, -0.07880592, 0.17910147, 0)
@@ -911,7 +909,7 @@ omni_range = 1.9919326
 transform = Transform3D(0.7833475, 0, -0.62158406, 0, 1, 0, 0.62158406, 0, 0.7833475, 33.08731, 5.6442695, 6.093561)
 
 [node name="Cylinder" parent="Glowstick4/glowstick" parent_id_path=PackedInt32Array(1261587050, 2119014001) index="0" unique_id=1572955302]
-surface_material_override/0 = SubResource("StandardMaterial3D_njpkf")
+surface_material_override/0 = SubResource("StandardMaterial3D_wb1bp")
 
 [node name="OmniLight3D" parent="Glowstick4" index="2" unique_id=830870545]
 transform = Transform3D(0.99999994, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, 0.99999994, -0.07880592, 0.17910147, 0)
@@ -922,7 +920,7 @@ omni_range = 1.9919326
 transform = Transform3D(0.7833475, 0, -0.62158406, 0, 1, 0, 0.62158406, 0, 0.7833475, 26.257627, 14.865003, 38.588226)
 
 [node name="Cylinder" parent="Glowstick5/glowstick" parent_id_path=PackedInt32Array(1575304560, 2119014001) index="0" unique_id=1572955302]
-surface_material_override/0 = SubResource("StandardMaterial3D_boydo")
+surface_material_override/0 = SubResource("StandardMaterial3D_g1h4m")
 
 [node name="OmniLight3D" parent="Glowstick5" index="2" unique_id=830870545]
 transform = Transform3D(0.99999994, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, 0.99999994, -0.07880592, 0.17910147, 0)
@@ -933,7 +931,7 @@ omni_range = 3.1955626
 transform = Transform3D(0.7833475, 0, -0.62158406, 0, 1, 0, 0.62158406, 0, 0.7833475, 28.844479, 6.648115, 6.866287)
 
 [node name="Cylinder" parent="Glowstick6/glowstick" parent_id_path=PackedInt32Array(899693488, 2119014001) index="0" unique_id=1572955302]
-surface_material_override/0 = SubResource("StandardMaterial3D_boydo")
+surface_material_override/0 = SubResource("StandardMaterial3D_g1h4m")
 
 [node name="OmniLight3D" parent="Glowstick6" index="2" unique_id=830870545]
 transform = Transform3D(0.99999994, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, 0.99999994, -0.07880592, 0.17910147, 0)

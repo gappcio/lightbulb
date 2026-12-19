@@ -5,6 +5,7 @@
 [ext_resource type="Material" uid="uid://duq2wuscxh6uv" path="res://Assets/Objects/Player/Materials/MAT_checkpoint_disabled.tres" id="2_rpglg"]
 [ext_resource type="Script" uid="uid://cm7cp6o6quglc" path="res://Assets/Audio/AudioEvent.gd" id="3_3nb47"]
 [ext_resource type="Script" uid="uid://bls1x7n5iu4sv" path="res://Assets/Audio/AudioManager.gd" id="3_awnip"]
+[ext_resource type="Texture2D" uid="uid://ydt08yeo2q2l" path="res://Assets/Objects/Player/texture/checkpoint.png" id="6_7bb55"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2g33m"]
 
@@ -38,5 +39,10 @@ collision_layer = 8
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D" unique_id=523015717]
 shape = SubResource("BoxShape3D_kx2ph")
+
+[node name="Decal" type="Decal" parent="." unique_id=1673531262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1961464, 0)
+size = Vector3(3, 0.229, 3)
+texture_albedo = ExtResource("6_7bb55")
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
